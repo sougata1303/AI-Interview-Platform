@@ -3,72 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coding Practice</title>
-
+    <title>DSA Practice Sheet (190 Problems) - InterviewAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/coding.css">
 </head>
 <body>
 
     <div class="container">
+        <!-- Clean Module Header -->
+        <header class="page-header">
+            <div class="header-left">
+                <h1><i class="fa-solid fa-code"></i> 34-Day DSA Interview Sheet</h1>
+                <p class="header-sub">190 handpicked placement problems — click any question title to solve directly on LeetCode.</p>
+            </div>
+            <div class="header-badges">
+                <button type="button" class="random-btn" onclick="openRandomUnsolved()">
+                    <i class="fa-solid fa-shuffle"></i> Random Unsolved
+                </button>
+                <span class="sheet-pill">
+                    <i class="fa-solid fa-fire"></i> 34-Day Roadmap
+                </span>
+            </div>
+        </header>
 
-        <h1>Coding Practice</h1>
+        <!-- Progress Summary Strip -->
+        <section class="stats-strip">
+            <div class="stat-box hero-progress">
+                <div class="sp-top">
+                    <span>Total Sheet Progress</span>
+                    <strong id="totalProgressLabel">0 / 190 (0%)</strong>
+                </div>
+                <div class="sp-track">
+                    <div class="sp-fill teal" id="totalProgressBar" style="width: 0%;"></div>
+                </div>
+            </div>
 
-        <div class="setup-box">
+            <div class="stat-box">
+                <div class="sp-top">
+                    <span class="diff-label easy">Easy</span>
+                    <strong id="easyProgressLabel">0 / 40</strong>
+                </div>
+                <div class="sp-track">
+                    <div class="sp-fill easy" id="easyProgressBar" style="width: 0%;"></div>
+                </div>
+            </div>
 
-            <h2>Select Difficulty</h2>
+            <div class="stat-box">
+                <div class="sp-top">
+                    <span class="diff-label medium">Medium</span>
+                    <strong id="mediumProgressLabel">0 / 115</strong>
+                </div>
+                <div class="sp-track">
+                    <div class="sp-fill medium" id="mediumProgressBar" style="width: 0%;"></div>
+                </div>
+            </div>
 
-            <select id="difficulty">
+            <div class="stat-box">
+                <div class="sp-top">
+                    <span class="diff-label hard">Hard</span>
+                    <strong id="hardProgressLabel">0 / 35</strong>
+                </div>
+                <div class="sp-track">
+                    <div class="sp-fill hard" id="hardProgressBar" style="width: 0%;"></div>
+                </div>
+            </div>
+        </section>
 
-                <option>Easy</option>
-                <option>Medium</option>
-                <option>Hard</option>
+        <!-- Search & Filter Bar -->
+        <section class="filter-bar">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search problem name or company (e.g., Google, Amazon, Kadane)..." oninput="applyFilters()">
+            </div>
 
+            <select id="topicFilter" onchange="applyFilters()">
+                <option value="ALL">All 14 Topics</option>
             </select>
 
-            <button onclick="generateQuestion()">
-                Generate Question
-            </button>
+            <select id="difficultyFilter" onchange="applyFilters()">
+                <option value="ALL">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
 
+            <select id="statusFilter" onchange="applyFilters()">
+                <option value="ALL">All Status</option>
+                <option value="UNSOLVED">Unsolved Only</option>
+                <option value="SOLVED">Solved Only</option>
+                <option value="BOOKMARKED">Bookmarked</option>
+            </select>
+
+            <div class="accordion-controls">
+                <button type="button" class="ctrl-btn" onclick="toggleAllDays(true)">Expand All</button>
+                <button type="button" class="ctrl-btn" onclick="toggleAllDays(false)">Collapse All</button>
+            </div>
+        </section>
+
+        <!-- 34-Day Accordion Container -->
+        <div id="daysContainer" class="days-container">
+            <div class="loading-card">
+                <i class="fa-solid fa-spinner fa-spin"></i> Loading 190 DSA problems...
+            </div>
         </div>
-
-        <div class="question-box">
-
-            <h2>Coding Question</h2>
-
-            <p id="question">
-                Your coding question will appear here.
-            </p>
-
-        </div>
-
-        <div class="code-box">
-
-            <h2>Your Solution</h2>
-
-            <textarea
-                id="code"
-                placeholder="Write your code here..."
-            ></textarea>
-
-            <button onclick="checkCode()">
-                Submit Code
-            </button>
-
-        </div>
-
-        <div class="feedback-box">
-
-            <h2>Feedback</h2>
-
-            <p id="feedback">
-                Feedback will appear here.
-            </p>
-
-        </div>
-
     </div>
 
     <script src="js/coding.js"></script>
-
 </body>
 </html>

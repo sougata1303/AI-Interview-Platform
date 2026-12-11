@@ -3,73 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile</title>
+    <title>Profile - InterviewAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/profile.css?v=1.1">
+    <link rel="stylesheet" href="css/profile.css?v=2.0">
 </head>
 <body>
 
     <div class="container">
-
         <div class="profile-card">
-            
-            <!-- Banner Cover with Premium Glass Effect Overlay -->
+            <!-- Warm Gradient Banner Cover -->
             <div class="profile-banner">
                 <div class="banner-overlay"></div>
+                <span class="banner-badge">
+                    <i class="fa-solid fa-sparkles"></i> Pro Workspace
+                </span>
             </div>
-            
+
             <!-- Initials Avatar -->
-            <div class="profile-avatar" id="profileAvatar">U</div>
+            <div class="avatar-ring">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+            </div>
 
             <!-- View Mode -->
             <div id="profileView" class="profile-view-section">
-                <h2 id="userName">User Name</h2>
-                <p id="userEmail">user@email.com</p>
+                <div class="identity-block">
+                    <h2 id="userName">User Name</h2>
+                    <p id="userEmail">user@email.com</p>
+                </div>
 
                 <!-- Target Preferences Badges -->
                 <div class="profile-preferences">
                     <span class="pref-badge target-role" title="Target Job Role">
-                        <i class="fa-solid fa-briefcase"></i> <span id="userRole">Frontend Developer</span>
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span id="userRole">Frontend Developer</span>
                     </span>
                     <span class="pref-badge target-company" title="Target Company">
-                        <i class="fa-solid fa-building"></i> <span id="userCompany">Google</span>
+                        <i class="fa-solid fa-building"></i>
+                        <span id="userCompany">Google</span>
                     </span>
                 </div>
 
-                <!-- Stats Grid with Premium Icons -->
+                <!-- Stats Grid -->
                 <div class="stats">
                     <div class="stat-box blue-stat">
                         <div class="stat-icon"><i class="fa-solid fa-microphone-lines"></i></div>
                         <div class="stat-content">
-                            <h3>15</h3>
+                            <h3 id="statInterviews">15</h3>
                             <p>Interviews</p>
                         </div>
                     </div>
                     <div class="stat-box purple-stat">
                         <div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
                         <div class="stat-content">
-                            <h3>82%</h3>
+                            <h3 id="statExamScore">82%</h3>
                             <p>Exam Score</p>
                         </div>
                     </div>
                     <div class="stat-box green-stat">
                         <div class="stat-icon"><i class="fa-solid fa-code"></i></div>
                         <div class="stat-content">
-                            <h3>20</h3>
+                            <h3 id="statCodingAttempts">20</h3>
                             <p>Coding Attempts</p>
                         </div>
                     </div>
                 </div>
 
-                <button class="edit-btn" onclick="toggleEditMode(true)">
-                    <i class="fa-solid fa-user-pen"></i> Edit Profile
-                </button>
+                <div class="view-actions">
+                    <button type="button" class="edit-btn" id="editProfileBtn" onclick="toggleEditMode(true)">
+                        <i class="fa-solid fa-user-pen"></i> Edit Profile
+                    </button>
+                </div>
             </div>
 
-            <!-- Inline Edit Mode (Hidden by Default) -->
-            <div id="profileEdit" class="profile-edit-section" style="display: none;">
-                <h2>Edit Profile Settings</h2>
-                
+            <!-- Inline Edit Mode -->
+            <div id="profileEdit" class="profile-edit-section hidden">
+                <div class="edit-header">
+                    <h2>Edit Profile Settings</h2>
+                    <p>Update your personal details and target interview preferences.</p>
+                </div>
+
                 <div class="form-group">
                     <label for="editName"><i class="fa-solid fa-user"></i> Full Name</label>
                     <input type="text" id="editName" placeholder="Enter full name" required>
@@ -86,6 +101,8 @@
                         <select id="editRole">
                             <option value="Frontend Developer">Frontend Developer</option>
                             <option value="Backend Developer">Backend Developer</option>
+                            <option value="Full Stack Developer">Full Stack Developer</option>
+                            <option value="Software Engineer">Software Engineer</option>
                             <option value="Data Analyst">Data Analyst</option>
                         </select>
                     </div>
@@ -106,20 +123,18 @@
                 </div>
 
                 <div class="edit-actions">
-                    <button class="cancel-btn" onclick="toggleEditMode(false)">
+                    <button type="button" class="cancel-btn" id="cancelEditBtn" onclick="toggleEditMode(false)">
                         <i class="fa-solid fa-xmark"></i> Cancel
                     </button>
-                    <button class="save-btn" onclick="saveProfileChanges()">
+                    <button type="button" class="save-btn" id="saveProfileBtn" onclick="saveProfileChanges()">
                         <i class="fa-solid fa-floppy-disk"></i> Save Changes
                     </button>
                 </div>
             </div>
-
         </div>
-
     </div>
 
-    <script src="js/profile.js?v=1.1"></script>
+    <script src="js/profile.js?v=2.0"></script>
 
 </body>
 </html>

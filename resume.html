@@ -3,41 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume Analyzer</title>
-
+    <title>ATS Resume Analyzer - InterviewAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/resume.css">
 </head>
 <body>
 
     <div class="container">
+        <!-- Page Header -->
+        <header class="page-header">
+            <div class="header-left">
+                <h1><i class="fa-regular fa-file-lines"></i> ATS Resume Analyzer</h1>
+                <p class="header-sub">5-component corporate ATS scoring, skill-evidence verification, JD keyword matching, and XYZ bullet rewrites.</p>
+            </div>
+            <div class="header-actions">
+                <a href="dashboard.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+                <span class="ats-pill">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> 5-Rubric ATS Engine
+                </span>
+            </div>
+        </header>
 
-        <h1>Resume Analyzer</h1>
+        <div class="main-grid">
+            <!-- Left Column: Upload & History -->
+            <div class="left-col">
+                <section class="upload-box">
+                    <div class="card-head">
+                        <div>
+                            <h2>Upload &amp; Target Setup</h2>
+                            <p class="card-sub">Supports text-based PDF, DOCX, or TXT</p>
+                        </div>
+                        <span class="format-badge">Max 5 MB</span>
+                    </div>
 
-        <div class="upload-box">
+                    <div class="file-dropzone" id="dropzone">
+                        <div class="dropzone-icon">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <div class="dropzone-info">
+                            <span class="dropzone-title">Select your resume file</span>
+                            <span class="dropzone-hint">Extracts text, tables, and embedded LinkedIn/GitHub hyperlinks</span>
+                        </div>
+                        <input type="file" id="resumeFile" accept=".pdf,.docx,.txt">
+                    </div>
 
-            <h2>Upload Resume</h2>
+                    <div class="input-row">
+                        <div class="field-group">
+                            <label for="targetRole">Target Role</label>
+                            <input type="text" id="targetRole" placeholder="e.g., Backend Developer">
+                        </div>
+                        <div class="field-group">
+                            <label for="targetCompany">Target Company / Tier</label>
+                            <input type="text" id="targetCompany" placeholder="e.g., Google / Product MNC">
+                        </div>
+                    </div>
 
-            <input type="file" id="resumeFile">
+                    <div class="field-group">
+                        <label for="jobDescription">Job Description <span class="opt-label">(Optional — unlocks JD Match &amp; Skills Gap)</span></label>
+                        <textarea id="jobDescription" rows="5" placeholder="Paste the job description here for keyword & semantic match scoring..."></textarea>
+                    </div>
 
-            <button onclick="analyzeResume()">
-                Analyze Resume
-            </button>
+                    <div class="upload-actions">
+                        <button type="button" class="analyze-btn" id="analyzeBtn" onclick="analyzeResume()">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i> Run ATS Analysis
+                        </button>
+                    </div>
+                </section>
 
+                <!-- Saved Scans History -->
+                <section class="upload-box">
+                    <div class="card-head" style="margin-bottom: 12px;">
+                        <div>
+                            <h2>Recent Scans</h2>
+                            <p class="card-sub">Click any past scan to reload its full report</p>
+                        </div>
+                    </div>
+                    <div id="historyList" class="history-list">
+                        <p class="muted-note">No saved resume reports yet.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Diagnostic Results -->
+            <div class="right-col">
+                <section class="result-box">
+                    <div class="card-head">
+                        <div>
+                            <h2>ATS Diagnostic Report</h2>
+                            <p class="card-sub">Weighted 100-point rubric, skill evidence &amp; prioritized fixes</p>
+                        </div>
+                        <div class="head-right-badges">
+                            <button type="button" class="export-btn" id="exportPdfBtn" style="display:none;" onclick="openPrintableReport()">
+                                <i class="fa-solid fa-file-pdf"></i> 4-Part PDF Report
+                            </button>
+                            <span class="status-badge" id="analysisStatusBadge">Awaiting File</span>
+                        </div>
+                    </div>
+
+                    <div id="result" class="result-content placeholder">
+                        Upload a resume on the left to run the 5-component ATS audit, verify whether your skills are backed by project evidence, and generate XYZ bullet upgrades.
+                    </div>
+                </section>
+            </div>
         </div>
-
-        <div class="result-box">
-
-            <h2>Analysis Result</h2>
-
-            <p id="result">
-                Resume feedback will appear here.
-            </p>
-
-        </div>
-
     </div>
 
     <script src="js/resume.js"></script>
-
 </body>
 </html>

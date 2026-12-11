@@ -1,76 +1,275 @@
-function loadProfile() {
-    const name = localStorage.getItem("userName") || "Guest User";
-    const email = localStorage.getItem("userEmail") || "guest@email.com";
-    const role = localStorage.getItem("userRole") || "Frontend Developer";
-    const company = localStorage.getItem("userCompany") || "Google";
+const API_BASE = "http://127.0.0.1:5000/api";
 
-    // Update display content
-    document.getElementById("userName").innerText = name;
-    document.getElementById("userEmail").innerText = email;
-    document.getElementById("userRole").innerText = role;
-    document.getElementById("userCompany").innerText = company;
+function getAuthHeaders() {
+    return {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${localStorage.getItem("token")}`
+    };
+}
 
-    // Generate and set initials avatar
-    const avatar = document.getElementById("profileAvatar");
-    if (avatar) {
-        const initials = name
-            .split(" ")
-            .map(word => word.charAt(0))
-            .join("")
-            .substring(0, 2)
-            .toUpperCase();
-        avatar.innerText = initials || "U";
+function redirectToLogin() {
+    ["token", "user", "userName", "userEmail", "userRole", "userCompany"].forEach(key => {
+        localStorage.removeItem(key);
+    });
+    (window.top || window).location.href = "login.html";
+}
+
+async function authFetch(url, options = {}) {
+    const token = localStorage.getItem("token");
+    if (!token) {
+        redirectToLogin();
+        throw new Error("Missing authentication token");
     }
+
+    const res = await fetch(url, {
+        ...options,
+        headers: {
+            ...getAuthHeaders(),
+            ...(options.headers || {})
+        }
+    });
+
+    if (res.status === 401) {
+        redirectToLogin();
+        throw new Error("Session expired");
+    }
+
+    return res;
+}
+
+function getInitials(name) {
+    return (name || "U")
+        .split(" ")
+        .filter(Boolean)
+        .map(word => word.charAt(0).toUpperCase())
+        .slice(0, 2)
+        .join("") || "U";
+}
+
+function renderProfileUI(user) {
+    const name = user.name || "User";
+    const email = user.email || "";
+    const role = user.role || "Frontend Developer";
+    const company = user.company || "Google";
+
+    const nameEl = document.getElementById("userName");
+    const emailEl = document.getElementById("userEmail");
+    const roleEl = document.getElementById("userRole");
+    const companyEl = document.getElementById("userCompany");
+    const avatar = document.getElementById("profileAvatar");
+
+    if (nameEl) nameEl.textContent = name;
+    if (emailEl) emailEl.textContent = email;
+    if (roleEl) roleEl.textContent = role;
+    if (companyEl) companyEl.textContent = company;
+    if (avatar) avatar.textContent = getInitials(name);
+}
+
+function syncParentDashboard(user) {
+    try {
+        if (!window.parent || window.parent === window || !window.parent.document) return;
+        const pDoc = window.parent.document;
+        const initials = getInitials(user.name);
+
+        const welcomeHeading = pDoc.getElementById("welcomeHeading") || pDoc.querySelector(".welcome-header h1");
+        if (welcomeHeading) welcomeHeading.textContent = `Welcome, ${user.name} 👋`;
+
+        const sidebarName = pDoc.getElementById("sidebarName");
+        if (sidebarName) sidebarName.textContent = user.name;
+
+        const sidebarEmail = pDoc.getElementById("sidebarEmail");
+        if (sidebarEmail) sidebarEmail.textContent = user.email;
+
+        const sidebarAvatar = pDoc.getElementById("sidebarAvatar");
+        if (sidebarAvatar) sidebarAvatar.textContent = initials;
+
+        const topbarAvatar = pDoc.getElementById("topbarAvatar");
+        if (topbarAvatar) topbarAvatar.textContent = initials;
+
+        const targetRoleBadge = pDoc.getElementById("targetRoleBadge");
+        if (targetRoleBadge) targetRoleBadge.textContent = `${user.company} • ${user.role}`;
+
+        const nextMockTitle = pDoc.getElementById("nextMockTitle");
+        if (nextMockTitle) nextMockTitle.textContent = `${user.company} System Design`;
+    } catch (err) {
+        // Ignore cross-origin frame access errors if opened standalone
+    }
+}
+
+async function loadProfile() {
+    const cachedUser = {
+        name: localStorage.getItem("userName") || "User",
+        email: localStorage.getItem("userEmail") || "",
+        role: localStorage.getItem("userRole") || "Frontend Developer",
+        company: localStorage.getItem("userCompany") || "Google"
+    };
+
+    try {
+        const res = await authFetch(`${API_BASE}/auth/me`);
+        if (!res.ok) {
+            renderProfileUI(cachedUser);
+            return;
+        }
+
+        const data = await res.json();
+        const user = data.user;
+
+        localStorage.setItem("user", JSON.stringify(user));
+        localStorage.setItem("userName", user.name);
+        localStorage.setItem("userEmail", user.email);
+        localStorage.setItem("userRole", user.role);
+        localStorage.setItem("userCompany", user.company);
+
+        renderProfileUI(user);
+    } catch (err) {
+        if (err.message === "Session expired" || err.message === "Missing authentication token") return;
+        console.error(err);
+        renderProfileUI(cachedUser);
+    }
+}
+
+async function loadProfileStats() {
+    try {
+        const res = await authFetch(`${API_BASE}/analytics/summary`);
+        if (!res.ok) return;
+
+        const data = await res.json();
+        const k = data.kpis;
+        if (!k) return;
+
+        const interviewsEl = document.getElementById("statInterviews");
+        const examScoreEl = document.getElementById("statExamScore");
+        const codingEl = document.getElementById("statCodingAttempts");
+
+        if (interviewsEl && typeof k.total_sessions === "number") {
+            interviewsEl.textContent = k.total_sessions;
+        }
+        if (examScoreEl && typeof k.avg_accuracy === "number") {
+            examScoreEl.textContent = `${k.avg_accuracy}%`;
+        }
+        if (codingEl && typeof k.solved_problems === "number") {
+            codingEl.textContent = k.solved_problems;
+        }
+    } catch (err) {
+        if (err.message === "Session expired" || err.message === "Missing authentication token") return;
+        console.error("Failed to load profile stats:", err);
+    }
+}
+
+function setSelectValue(selectEl, value) {
+    if (!selectEl || !value) return;
+    const exists = Array.from(selectEl.options).some(opt => opt.value === value);
+    if (!exists) {
+        const opt = document.createElement("option");
+        opt.value = value;
+        opt.textContent = value;
+        selectEl.appendChild(opt);
+    }
+    selectEl.value = value;
 }
 
 function toggleEditMode(showEdit) {
     const viewSection = document.getElementById("profileView");
     const editSection = document.getElementById("profileEdit");
+    if (!viewSection || !editSection) return;
 
     if (showEdit) {
-        // Pre-populate input fields
-        document.getElementById("editName").value = document.getElementById("userName").innerText;
-        document.getElementById("editEmail").value = document.getElementById("userEmail").innerText;
-        document.getElementById("editRole").value = document.getElementById("userRole").innerText;
-        document.getElementById("editCompany").value = document.getElementById("userCompany").innerText;
+        const editName = document.getElementById("editName");
+        const editEmail = document.getElementById("editEmail");
+        const nameEl = document.getElementById("userName");
+        const emailEl = document.getElementById("userEmail");
+        const roleEl = document.getElementById("userRole");
+        const companyEl = document.getElementById("userCompany");
 
-        viewSection.style.display = "none";
-        editSection.style.display = "block";
+        if (editName && nameEl) editName.value = nameEl.textContent.trim();
+        if (editEmail && emailEl) editEmail.value = emailEl.textContent.trim();
+        if (roleEl) setSelectValue(document.getElementById("editRole"), roleEl.textContent.trim());
+        if (companyEl) setSelectValue(document.getElementById("editCompany"), companyEl.textContent.trim());
+
+        viewSection.classList.add("hidden");
+        editSection.classList.remove("hidden");
     } else {
-        viewSection.style.display = "block";
-        editSection.style.display = "none";
+        editSection.classList.add("hidden");
+        viewSection.classList.remove("hidden");
     }
 }
 
-function saveProfileChanges() {
-    const newName = document.getElementById("editName").value.trim();
-    const newEmail = document.getElementById("editEmail").value.trim();
-    const newRole = document.getElementById("editRole").value;
-    const newCompany = document.getElementById("editCompany").value;
+async function saveProfileChanges() {
+    const editName = document.getElementById("editName");
+    const editEmail = document.getElementById("editEmail");
+    const editRole = document.getElementById("editRole");
+    const editCompany = document.getElementById("editCompany");
+    const saveBtn = document.getElementById("saveProfileBtn");
 
-    if (!newName || !newEmail) {
+    const name = editName ? editName.value.trim() : "";
+    const email = editEmail ? editEmail.value.trim().toLowerCase() : "";
+    const role = editRole ? editRole.value : "Frontend Developer";
+    const company = editCompany ? editCompany.value : "Google";
+
+    if (!name || !email) {
         alert("Name and email are required fields.");
         return;
     }
 
-    // Save preferences to localStorage
-    localStorage.setItem("userName", newName);
-    localStorage.setItem("userEmail", newEmail);
-    localStorage.setItem("userRole", newRole);
-    localStorage.setItem("userCompany", newCompany);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert("Please enter a valid email address.");
+        return;
+    }
 
-    // Reload presentation mode
-    loadProfile();
-    toggleEditMode(false);
+    if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
+    }
 
-    // Sync parent greeting header if running inside iframe
-    if (window.parent && window.parent.document) {
-        const welcomeHeader = window.parent.document.querySelector('.welcome-header h1');
-        if (welcomeHeader) {
-            welcomeHeader.textContent = `Welcome, ${newName}`;
+    try {
+        const res = await authFetch(`${API_BASE}/auth/me`, {
+            method: "PUT",
+            body: JSON.stringify({ name, email, role, company })
+        });
+
+        const rawText = await res.text();
+        let data = {};
+        try {
+            data = rawText ? JSON.parse(rawText) : {};
+        } catch {
+            throw new Error(`Unexpected server response (HTTP ${res.status}). Make sure Flask was restarted after updating auth.py.`);
+        }
+
+        if (!res.ok) {
+            alert(data.error || `Could not update profile (HTTP ${res.status}).`);
+            return;
+        }
+
+        const user = data.user;
+        localStorage.setItem("user", JSON.stringify(user));
+        localStorage.setItem("userName", user.name);
+        localStorage.setItem("userEmail", user.email);
+        localStorage.setItem("userRole", user.role);
+        localStorage.setItem("userCompany", user.company);
+
+        renderProfileUI(user);
+        syncParentDashboard(user);
+        toggleEditMode(false);
+    } catch (err) {
+        if (err.message === "Session expired" || err.message === "Missing authentication token") return;
+        console.error("Save profile error:", err);
+        alert(
+            err instanceof TypeError
+                ? "Cannot reach Flask backend at http://127.0.0.1:5000. Check that python app.py is running."
+                : err.message
+        );
+    } finally {
+        if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Save Changes`;
         }
     }
 }
 
-// Initial profile load
-loadProfile();
+window.toggleEditMode = toggleEditMode;
+window.saveProfileChanges = saveProfileChanges;
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadProfile();
+    loadProfileStats();
+});

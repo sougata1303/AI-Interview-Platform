@@ -2,163 +2,254 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>StudyAI — Crack Exams with AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyAI — Exam &amp; Interview Preparation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <div class="nav-logo">StudyAI</div>
-    <ul class="nav-links">
-      <li><a href="#features">Features</a></li>
-      <li><a href="#companies">Companies</a></li>
-      <li><a href="#how">How It Works</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button class="btn btn-ghost" onclick="window.location.href='login.html'">Login</button>
-      <button class="btn btn-primary" onclick="window.location.href='signup.html'">Sign Up</button>
-    </div>
-  </nav>
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-mark"><i class="fa-solid fa-book-open"></i></span>
+        <span>StudyAI</span>
+      </a>
 
-  <!-- HERO -->
+      <nav class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#companies">Companies</a></li>
+          <li><a href="#how">How It Works</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
   <section class="hero">
-    <div class="hero-badge">✦ AI-Powered Study & Exam Platform</div>
-    <h1>Crack Exams &amp;<br><em>Interviews with AI</em></h1>
-    <p class="hero-sub">Practice company interviews, coding challenges, and aptitude tests — with personalized AI feedback to sharpen your edge.</p>
-    <div class="hero-actions">
-      <button class="btn btn-primary btn-lg" onclick="window.location.href='signup.html'">Get Started Free</button>
-      <button class="btn btn-ghost btn-lg">Watch Demo</button>
-    </div>
-
-  </section>
-
-  <!-- FEATURES -->
-  <section class="features" id="features">
-    <p class="section-label reveal">What we offer</p>
-    <h2 class="section-title reveal">Our Features</h2>
-    <p class="section-sub reveal">Everything in one place to help you prepare smarter</p>
-    <div class="features-grid">
-      <div class="feature-card reveal" onclick="window.location.href='signup.html'" style="cursor: pointer;">
-        <div class="feature-icon ic-blue">🎙️</div>
-        <div class="feature-title">AI Interview</div>
-        <div class="feature-desc">Practice real interview questions and receive instant AI feedback with detailed scoring.</div>
-      </div>
-      <div class="feature-card reveal" onclick="window.location.href='signup.html'" style="cursor: pointer;">
-        <div class="feature-icon ic-amber">🧠</div>
-        <div class="feature-title">Aptitude Tests</div>
-        <div class="feature-desc">Improve quantitative, reasoning, and verbal skills with adaptive quizzes that track progress.</div>
-      </div>
-      <div class="feature-card reveal" onclick="window.location.href='signup.html'" style="cursor: pointer;">
-        <div class="feature-icon ic-green">💻</div>
-        <div class="feature-title">Coding Practice</div>
-        <div class="feature-desc">Solve coding challenges across difficulty levels and prepare for technical interview rounds.</div>
-      </div>
-      <div class="feature-card reveal" onclick="window.location.href='signup.html'" style="cursor: pointer;">
-        <div class="feature-icon ic-purple">📄</div>
-        <div class="feature-title">Resume Analysis</div>
-        <div class="feature-desc">Upload your resume, get an ATS score, and receive actionable improvement suggestions.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPANIES -->
-  <section class="companies" id="companies">
-    <p class="section-label reveal">Company prep</p>
-    <h2 class="section-title reveal">Prepare For Top Companies</h2>
-    <p class="section-sub reveal">Curated question banks tailored for each company's hiring process</p>
-    <div class="companies-grid">
-      <div class="company-tile reveal" onclick="window.location.href='signup.html'"><div class="company-name">TCS</div><div class="company-tag">120+ Questions</div></div>
-      <div class="company-tile reveal" onclick="window.location.href='signup.html'"><div class="company-name">Infosys</div><div class="company-tag">95+ Questions</div></div>
-      <div class="company-tile reveal" onclick="window.location.href='signup.html'"><div class="company-name">Wipro</div><div class="company-tag">80+ Questions</div></div>
-      <div class="company-tile reveal" onclick="window.location.href='signup.html'"><div class="company-name">Accenture</div><div class="company-tag">70+ Questions</div></div>
-      <div class="company-tile reveal" onclick="window.location.href='signup.html'"><div class="company-name">Cognizant</div><div class="company-tag">65+ Questions</div></div>
-      <div class="company-tile reveal" onclick="window.location.href='signup.html'"><div class="company-name">Google</div><div class="company-tag">50+ Questions</div></div>
-      <div class="company-tile reveal" onclick="window.location.href='signup.html'"><div class="company-name">Amazon</div><div class="company-tag">90+ Questions</div></div>
-      <div class="company-tile reveal" onclick="window.location.href='signup.html'"><div class="company-name">Microsoft</div><div class="company-tag">75+ Questions</div></div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="how" id="how">
-    <p class="section-label reveal">Simple process</p>
-    <h2 class="section-title reveal">How It Works</h2>
-    <p class="section-sub reveal">Get started in minutes</p>
-    <div class="steps">
-      <div class="step reveal">
-        <div class="step-num">1</div>
-        <div class="step-body">
-          <div class="step-title">Create your account</div>
-          <div class="step-desc">Sign up for free and set up your profile with your target role and company.</div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-kicker">Exam &amp; Placement Preparation</span>
+        <h1>Crack your exams and technical interviews with structured practice.</h1>
+        <p class="hero-sub">
+          Practice company-specific interview questions, solve curated DSA sheets, take timed aptitude quizzes, and check your resume ATS score in one workspace.
+        </p>
+        <div class="hero-actions">
+          <a href="signup.html" class="btn btn-primary btn-lg">Get Started Free</a>
+          <a href="#how" class="btn btn-outline btn-lg">See How It Works</a>
+        </div>
+        <div class="hero-notes">
+          <span><i class="fa-solid fa-check"></i> Free student account</span>
+          <span><i class="fa-solid fa-check"></i> 600+ company &amp; GATE PYQs</span>
         </div>
       </div>
-      <div class="step reveal">
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <div class="step-title">Choose your practice mode</div>
-          <div class="step-desc">Pick from AI interviews, aptitude tests, coding challenges, or resume analysis.</div>
-        </div>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">3</div>
-        <div class="step-body">
-          <div class="step-title">Practice and get AI feedback</div>
-          <div class="step-desc">Complete sessions and receive detailed, personalized AI feedback instantly.</div>
-        </div>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">4</div>
-        <div class="step-body">
-          <div class="step-title">Track your progress</div>
-          <div class="step-desc">Monitor improvement over time with your performance dashboard and analytics.</div>
+
+      <!-- Clean Workspace Snapshot Card -->
+      <div class="hero-preview">
+        <div class="preview-card">
+          <div class="preview-header">
+            <span class="preview-title">Today's Study Plan</span>
+            <span class="preview-tag">On Track</span>
+          </div>
+
+          <ul class="preview-list">
+            <li class="done">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Arrays &amp; Hashing — 3 DSA Problems</span>
+              <small>Completed</small>
+            </li>
+            <li class="done">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>DBMS &amp; SQL PYQ Practice Set</span>
+              <small>85% Score</small>
+            </li>
+            <li>
+              <i class="fa-regular fa-circle"></i>
+              <span>Frontend Mock Interview Session</span>
+              <small>25 mins</small>
+            </li>
+          </ul>
+
+          <div class="preview-footer">
+            <div class="preview-stat">
+              <span class="stat-num">645+</span>
+              <span class="stat-lbl">Practice Questions</span>
+            </div>
+            <div class="preview-stat">
+              <span class="stat-num">8</span>
+              <span class="stat-lbl">Top Company Tracks</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
+  <!-- Features Section (2x2 Grid) -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-title">Everything you need to prepare smarter</h2>
+        <p class="section-sub">Focused tools built for technical rounds, aptitude exams, and resume screening.</p>
+      </div>
+
+      <div class="features-grid">
+        <a href="signup.html" class="feature-card">
+          <div class="feature-icon teal"><i class="fa-solid fa-microphone-lines"></i></div>
+          <div class="feature-body">
+            <h3 class="feature-title">Mock Interviews</h3>
+            <p class="feature-desc">Practice role-specific interview questions and receive structured feedback with clear scoring.</p>
+          </div>
+        </a>
+
+        <a href="signup.html" class="feature-card">
+          <div class="feature-icon amber"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="feature-body">
+            <h3 class="feature-title">Aptitude &amp; PYQ Tests</h3>
+            <p class="feature-desc">Sharpen core CS, quantitative, and reasoning skills with timed quizzes and detailed explanations.</p>
+          </div>
+        </a>
+
+        <a href="signup.html" class="feature-card">
+          <div class="feature-icon yellow"><i class="fa-solid fa-code"></i></div>
+          <div class="feature-body">
+            <h3 class="feature-title">Coding Practice</h3>
+            <p class="feature-desc">Work through topic-wise DSA problems sorted by difficulty and company tags to track readiness.</p>
+          </div>
+        </a>
+
+        <a href="signup.html" class="feature-card">
+          <div class="feature-icon teal"><i class="fa-regular fa-file-lines"></i></div>
+          <div class="feature-body">
+            <h3 class="feature-title">Resume Analysis</h3>
+            <p class="feature-desc">Upload your resume to check ATS compatibility and get practical suggestions before applying.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Companies Section (4x2 Grid) -->
+  <section class="section section-alt" id="companies">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Company Prep</p>
+        <h2 class="section-title">Prepare for top recruiters</h2>
+        <p class="section-sub">Curated question banks tailored to each company's hiring pattern.</p>
+      </div>
+
+      <div class="companies-grid">
+        <a href="signup.html" class="company-tile">
+          <span class="company-name">TCS</span>
+          <span class="company-tag">120+ Questions</span>
+        </a>
+        <a href="signup.html" class="company-tile">
+          <span class="company-name">Infosys</span>
+          <span class="company-tag">95+ Questions</span>
+        </a>
+        <a href="signup.html" class="company-tile">
+          <span class="company-name">Wipro</span>
+          <span class="company-tag">80+ Questions</span>
+        </a>
+        <a href="signup.html" class="company-tile">
+          <span class="company-name">Accenture</span>
+          <span class="company-tag">70+ Questions</span>
+        </a>
+        <a href="signup.html" class="company-tile">
+          <span class="company-name">Cognizant</span>
+          <span class="company-tag">65+ Questions</span>
+        </a>
+        <a href="signup.html" class="company-tile">
+          <span class="company-name">Google</span>
+          <span class="company-tag">50+ Questions</span>
+        </a>
+        <a href="signup.html" class="company-tile">
+          <span class="company-name">Amazon</span>
+          <span class="company-tag">90+ Questions</span>
+        </a>
+        <a href="signup.html" class="company-tile">
+          <span class="company-name">Microsoft</span>
+          <span class="company-tag">75+ Questions</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section (4-Column Steps) -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Simple Process</p>
+        <h2 class="section-title">How it works</h2>
+        <p class="section-sub">Set up your study routine in four straightforward steps.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3 class="step-title">Create your account</h3>
+          <p class="step-desc">Sign up for free and set your target job role and preferred companies.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3 class="step-title">Choose a practice mode</h3>
+          <p class="step-desc">Pick from mock interviews, PYQ tests, DSA sheets, or resume checks.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3 class="step-title">Practice with feedback</h3>
+          <p class="step-desc">Complete timed sessions and review clear explanations for every answer.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3 class="step-title">Track your progress</h3>
+          <p class="step-desc">Monitor accuracy, focus hours, and solved topics from your dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
   <section class="cta-section">
-    <div class="cta-box reveal">
-      <h2>Ready to ace your next exam?</h2>
-      <p>Join thousands of students already preparing smarter with AI-powered tools.</p>
-      <button class="btn btn-primary btn-lg" onclick="window.location.href='signup.html'">Start for Free</button>
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-text">
+          <h2>Ready to start preparing?</h2>
+          <p>Create a free account and organize your exam and interview practice today.</p>
+        </div>
+        <a href="signup.html" class="btn btn-primary btn-lg">Start for Free</a>
+      </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <p>© 2026 StudyAI · Built to help you succeed</p>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">StudyAI</span>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#companies">Companies</a>
+        <a href="#how">How It Works</a>
+        <a href="login.html">Log in</a>
+      </div>
+      <p class="footer-copy">© 2026 StudyAI · Built to help you succeed</p>
+    </div>
   </footer>
 
-  <script>
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          // stagger cards in the same parent
-          const siblings = entry.target.parentElement.querySelectorAll('.reveal:not(.visible)');
-          siblings.forEach((el, idx) => {
-            setTimeout(() => el.classList.add('visible'), idx * 80);
-          });
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Nav scroll shadow
-    const nav = document.querySelector('nav');
-    window.addEventListener('scroll', () => {
-      nav.style.boxShadow = window.scrollY > 10
-        ? '0 1px 24px rgba(0,0,0,0.4)'
-        : 'none';
-    });
-  </script>
+  <script src="js/index.js"></script>
 </body>
 </html>

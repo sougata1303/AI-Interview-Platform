@@ -3,73 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Performance Analytics</title>
+    <title>Live Analytics - InterviewAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/analytics.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-
     <div class="container">
-        
-        <header class="analytics-header">
-            <h1>Performance Analytics</h1>
-            <p>Track your automated metrics, weak points, and action items over time.</p>
+        <!-- Modern Header -->
+        <header class="page-header">
+            <div class="header-left">
+                <h1><i class="fa-solid fa-chart-line"></i> Live Performance Analytics</h1>
+                <p class="header-sub">Real-time tracking across Focus Sessions, DSA Practice, PYQ Exams, and Daily Tasks.</p>
+            </div>
+            <div class="header-actions">
+                <span class="live-pill">
+                    <span class="live-dot"></span> Live Synced
+                </span>
+                <button type="button" class="refresh-btn" id="refreshAnalyticsBtn" title="Refresh Data">
+                    <i class="fa-solid fa-rotate-right"></i> Refresh
+                </button>
+            </div>
         </header>
 
-        <div class="stats-container">
-
-            <div class="card">
-                <div class="icon-box blue"><i class="fa-solid fa-square-poll-vertical"></i></div>
-                <div class="card-data">
-                    <h2 id="interviewsCompleted">0</h2>
-                    <p>Interviews Completed</p>
+        <!-- 4-Card KPI Summary Grid -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Focus Time Logged</span>
+                    <span class="kpi-icon-box teal"><i class="fa-regular fa-clock"></i></span>
+                </div>
+                <div class="kpi-value" id="kpiFocus">0 min</div>
+                <div class="kpi-bottom">
+                    <div class="kpi-sub" id="kpiSessions">0 Pomodoro sessions</div>
+                    <div class="kpi-mini-bar"><div class="kpi-mini-fill teal" id="kpiFocusBar"></div></div>
                 </div>
             </div>
 
-            <div class="card">
-                <div class="icon-box purple"><i class="fa-solid fa-star-half-stroke"></i></div>
-                <div class="card-data">
-                    <h2 id="averageScore">0.0/10</h2>
-                    <p>Average Interview Score</p>
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">DSA Sheet Solved</span>
+                    <span class="kpi-icon-box amber"><i class="fa-solid fa-code"></i></span>
+                </div>
+                <div class="kpi-value" id="kpiCoding">0 / 0</div>
+                <div class="kpi-bottom">
+                    <div class="kpi-sub" id="kpiCodingPct">0% complete</div>
+                    <div class="kpi-mini-bar"><div class="kpi-mini-fill amber" id="kpiCodingBar"></div></div>
                 </div>
             </div>
 
-            <div class="card">
-                <div class="icon-box green"><i class="fa-solid fa-bullseye"></i></div>
-                <div class="card-data">
-                    <h2 id="examAccuracy">0%</h2>
-                    <p>Exam Accuracy</p>
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Exam Avg Accuracy</span>
+                    <span class="kpi-icon-box yellow"><i class="fa-solid fa-graduation-cap"></i></span>
+                </div>
+                <div class="kpi-value" id="kpiExamAcc">0%</div>
+                <div class="kpi-bottom">
+                    <div class="kpi-sub" id="kpiExamCount">0 quizzes taken</div>
+                    <div class="kpi-mini-bar"><div class="kpi-mini-fill yellow" id="kpiExamBar"></div></div>
                 </div>
             </div>
 
-            <div class="card">
-                <div class="icon-box gold"><i class="fa-solid fa-file-shield"></i></div>
-                <div class="card-data">
-                    <h2 id="atsScore">0/100</h2>
-                    <p>Resume ATS Score</p>
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Study Tasks Done</span>
+                    <span class="kpi-icon-box teal"><i class="fa-solid fa-list-check"></i></span>
+                </div>
+                <div class="kpi-value" id="kpiTasks">0 / 0</div>
+                <div class="kpi-bottom">
+                    <div class="kpi-sub" id="kpiTasksPct">0% completed</div>
+                    <div class="kpi-mini-bar"><div class="kpi-mini-fill teal" id="kpiTasksBar"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2-Column Charts Grid -->
+        <section class="chart-grid">
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div>
+                        <h2>Exam Accuracy by Subject (%)</h2>
+                        <p class="chart-sub">Average quiz score breakdown across core CS topics</p>
+                    </div>
+                    <span class="chart-badge teal">PYQ Arena</span>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="examChart"></canvas>
                 </div>
             </div>
 
-        </div>
-
-        <div class="performance-box critical-box">
-            <div class="box-title">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-                <h2>Weak Areas</h2>
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div>
+                        <h2>DSA Problems Solved by Topic</h2>
+                        <p class="chart-sub">Completed vs. remaining problems per category</p>
+                    </div>
+                    <span class="chart-badge amber">DSA Sheet</span>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="codingChart"></canvas>
+                </div>
             </div>
-            <ul id="weakAreasList" class="analytics-list">
-                </ul>
-        </div>
+        </section>
 
-        <div class="performance-box structural-box">
-            <div class="box-title">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <h2>Improvement Suggestions</h2>
+        <!-- AI Preparation Insights Card -->
+        <section class="insights-card">
+            <div class="insights-head">
+                <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Smart Preparation Insights</h2>
+                <span class="insights-tag">Auto-Generated</span>
             </div>
-            <ul id="suggestionsList" class="analytics-list">
-                </ul>
-        </div>
-
+            <div class="insights-grid" id="insightsContainer">
+                <div class="insight-item">
+                    <span class="insight-dot teal"></span>
+                    <p>Complete a 25-minute Focus Session to start building your daily consistency streak.</p>
+                </div>
+                <div class="insight-item">
+                    <span class="insight-dot amber"></span>
+                    <p>Solve easy-level DSA problems first to quickly boost your topic completion rate.</p>
+                </div>
+                <div class="insight-item">
+                    <span class="insight-dot yellow"></span>
+                    <p>Attempt subject-wise PYQ quizzes to identify weak areas before mock interviews.</p>
+                </div>
+            </div>
+        </section>
     </div>
 
     <script src="js/analytics.js"></script>

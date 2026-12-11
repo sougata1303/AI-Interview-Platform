@@ -3,102 +3,216 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exam Preparation</title>
-
+    <title>Exam Prep &amp; Placement Practice — StudyPlanner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/exam.css">
 </head>
 <body>
 
     <div class="container">
-
-        <!-- TITLE -->
-        <h1>Exam Preparation</h1>
-
-        <!-- SETUP SECTION -->
-        <div class="setup-box">
-
-            <h2>Exam Setup</h2>
-
-            <select id="company">
-                <option>TCS</option>
-                <option>Infosys</option>
-                <option>Wipro</option>
-                <option>Accenture</option>
-            </select>
-
-            <select id="category">
-                <option>Quantitative Aptitude</option>
-                <option>Logical Reasoning</option>
-                <option>Verbal Ability</option>
-            </select>
-
-            <button onclick="generateExam()" class="start-btn">
-                Start Exam
-            </button>
-
-        </div>
-
-        <!-- PROGRESS SECTION -->
-        <div class="progress-box">
-
-            <div class="progress-info">
-                <span id="question-count">Question 0/0</span>
-                <span id="current-score">Score: 0</span>
+        <header class="page-header">
+            <div class="header-left">
+                <h1><i class="fa-solid fa-graduation-cap"></i> Exam Prep &amp; Placement Practice</h1>
+                <p class="header-sub">Switch between DBMS GATE PYQs and Quantitative, Logical &amp; Spatial Aptitude with diagrams and tables.</p>
             </div>
+            <span class="bank-pill" id="questionBankBadge">
+                <i class="fa-solid fa-database"></i> Loading Bank...
+            </span>
+        </header>
 
-            <div class="progress-bar">
-                <div id="progress-fill"></div>
+        <!-- VIEW 1: Test Setup & Recent Attempts -->
+        <div id="setupView" class="setup-grid">
+            <section class="card">
+                <div class="card-head">
+                    <div>
+                        <h2>Configure Practice Test</h2>
+                        <p class="card-sub">Choose subject, chapter, difficulty, and question count</p>
+                    </div>
+                    <span class="tag-pill">Timed MCQ</span>
+                </div>
+
+                <div id="weakAlertBox" class="weak-banner" style="display:none;">
+                    <div>
+                        <strong>Weak Chapters Detected:</strong>
+                        <span id="weakTopicsText"></span>
+                    </div>
+                    <button type="button" class="btn-amber" onclick="startWeakDrill()">
+                        <i class="fa-solid fa-bolt"></i> Drill Weak Topics
+                    </button>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field-group">
+                        <label for="subjectSelect">Subject</label>
+                        <select id="subjectSelect" onchange="loadExamMeta()">
+                            <option value="DBMS" selected>Database Management Systems (DBMS)</option>
+                            <option value="Aptitude">Quantitative, Logical &amp; Spatial Aptitude</option>
+                            <option value="ALL">All Subjects (Mixed Placement Test)</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="topicSelect">Chapter / Topic</label>
+                        <select id="topicSelect">
+                            <option value="ALL">All Chapters (Mixed Test)</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="difficultySelect">Difficulty Level</label>
+                        <select id="difficultySelect">
+                            <option value="ALL">Mixed (Easy, Medium &amp; Hard)</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="limitSelect">Number of Questions</label>
+                        <select id="limitSelect">
+                            <option value="5">5 Questions (Quick Sprint)</option>
+                            <option value="10" selected>10 Questions (Standard Test)</option>
+                            <option value="15">15 Questions (Deep Practice)</option>
+                            <option value="20">20 Questions (Full Mock)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="setupError" class="error-box" style="display:none;"></div>
+
+                <div class="action-row">
+                    <button type="button" class="btn-primary" id="startExamBtn" onclick="startExam()">
+                        <i class="fa-solid fa-play"></i> Start Practice Test
+                    </button>
+                </div>
+            </section>
+
+            <!-- Recent Exam Attempts -->
+            <section class="card">
+                <div class="card-head">
+                    <div>
+                        <h2>Recent Attempts</h2>
+                        <p class="card-sub">Your latest DBMS &amp; Aptitude test scores</p>
+                    </div>
+                </div>
+                <div id="historyContainer" class="history-list">
+                    <p class="muted-note">No exam attempts recorded yet.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW 2: Active Quiz Arena -->
+        <div id="quizView" style="display:none;">
+            <section class="card quiz-topbar">
+                <div class="quiz-meta">
+                    <span class="tag-pill" id="quizTopicBadge">DBMS</span>
+                    <span class="diff-badge" id="quizDiffBadge">Medium</span>
+                    <span class="progress-text" id="quizProgressText">Question 1 of 10</span>
+                </div>
+                <div class="quiz-controls">
+                    <div class="timer-box">
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="timerDisplay">00:00</span>
+                    </div>
+                    <button type="button" class="btn-outline" onclick="confirmQuitExam()">Exit</button>
+                    <button type="button" class="btn-primary" id="submitExamBtn" onclick="submitExam()">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Test
+                    </button>
+                </div>
+            </section>
+
+            <div class="quiz-body-grid">
+                <!-- Question Card -->
+                <section class="card question-card">
+                    <div class="q-header">
+                        <span class="q-number" id="qNumberLabel">Q1.</span>
+                        <span class="q-answered-state" id="qAnsweredState">Unanswered</span>
+                    </div>
+
+                    <div id="questionBody" class="question-body"></div>
+
+                    <div id="optionsContainer" class="options-list"></div>
+
+                    <div class="nav-footer">
+                        <button type="button" class="btn-outline" id="prevBtn" onclick="prevQuestion()">
+                            <i class="fa-solid fa-arrow-left"></i> Previous
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="clearCurrentAnswer()">
+                            Clear Choice
+                        </button>
+                        <button type="button" class="btn-primary" id="nextBtn" onclick="nextQuestion()">
+                            Next <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Question Palette -->
+                <aside class="card palette-card">
+                    <h3 class="palette-title">Question Palette</h3>
+                    <div class="palette-legend">
+                        <span><i class="dot dot-answered"></i> Answered</span>
+                        <span><i class="dot dot-current"></i> Current</span>
+                        <span><i class="dot dot-empty"></i> Pending</span>
+                    </div>
+                    <div id="paletteGrid" class="palette-grid"></div>
+                </aside>
             </div>
-
         </div>
 
-        <!-- QUESTION SECTION -->
-        <div class="question-box">
+        <!-- VIEW 3: Results & Step-by-Step Explanations -->
+        <div id="resultsView" style="display:none;">
+            <section class="card">
+                <div class="score-hero">
+                    <div class="score-ring" id="resultScoreRing">
+                        <span class="score-val" id="resultAccuracy">0%</span>
+                        <span class="score-sub" id="resultFraction">0 / 10</span>
+                    </div>
+                    <div class="score-details">
+                        <div class="score-badges">
+                            <span class="tag-pill" id="resultSubjectBadge">DBMS</span>
+                            <span class="meta-chip" id="resultTimeBadge"><i class="fa-regular fa-clock"></i> 0m 0s</span>
+                        </div>
+                        <h2>Test Evaluation &amp; Study Advice</h2>
+                        <p id="aiAdviceText" class="advice-text"></p>
+                        <div class="result-actions">
+                            <button type="button" class="btn-primary" onclick="resetToSetup()">
+                                <i class="fa-solid fa-rotate-right"></i> Take Another Test
+                            </button>
+                            <button type="button" class="btn-amber" id="retryWeakBtn" style="display:none;" onclick="startWeakDrill()">
+                                <i class="fa-solid fa-bolt"></i> Practice Weak Topics
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
-            <h2>Question</h2>
+                <!-- Topic Breakdown -->
+                <div class="breakdown-section">
+                    <h3>Chapter-Wise Accuracy Breakdown</h3>
+                    <div id="topicBreakdownList" class="breakdown-grid"></div>
+                </div>
+            </section>
 
-            <p id="question">
-                Your question will appear here.
-            </p>
-
+            <!-- Detailed Solutions -->
+            <section class="card">
+                <div class="card-head">
+                    <div>
+                        <h2>Detailed Solutions &amp; Explanations</h2>
+                        <p class="card-sub">Review every question with step-by-step solutions</p>
+                    </div>
+                    <div class="filter-pills">
+                        <button type="button" class="filter-btn active" onclick="filterReview('ALL', this)">All</button>
+                        <button type="button" class="filter-btn" onclick="filterReview('WRONG', this)">Incorrect Only</button>
+                    </div>
+                </div>
+                <div id="reviewContainer" class="review-list"></div>
+            </section>
         </div>
-
-        <!-- ANSWER SECTION -->
-        <div class="answer-box">
-
-            <h2>Your Answer</h2>
-
-            <input
-                type="text"
-                id="answer"
-                placeholder="Enter your answer"
-            >
-
-            <button onclick="submitAnswer()" class="submit-btn">
-                Submit Answer
-            </button>
-
-        </div>
-
-        <!-- FEEDBACK SECTION -->
-        <div class="feedback-box">
-
-            <h2>Result</h2>
-
-            <p id="feedback">
-                Your result will appear here.
-            </p>
-
-        </div>
-
-        <!-- RESTART BUTTON -->
-        <button onclick="restartExam()" class="start-btn">
-            Restart Exam
-        </button>
-
     </div>
 
     <script src="js/exam.js"></script>
-
 </body>
 </html>

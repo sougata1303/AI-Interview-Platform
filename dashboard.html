@@ -4,41 +4,143 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InterviewAI Dashboard</title>
-    <link rel="stylesheet" href="css/dashboard.css">
-  
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
 
     <div class="dashboard-container">
+        <!-- Sidebar -->
         <aside class="sidebar">
-            <div class="logo">InterviewAI</div>
-            <nav class="nav-menu">
-                <a href="#" class="nav-item active" data-target="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
-                <a href="#" class="nav-item" data-target="ai-interview"><i class="fa-solid fa-robot"></i> AI Interview</a>
-                <a href="#" class="nav-item" data-target="exam-prep"><i class="fa-solid fa-book-open"></i> Exam Prep</a>
-                <a href="#" class="nav-item" data-target="coding-practice"><i class="fa-solid fa-code"></i> Coding Practice</a>
-                <a href="#" class="nav-item" data-target="resume-analyzer"><i class="fa-solid fa-file-invoice"></i> Resume Analyzer</a>
-                <a href="#" class="nav-item" data-target="analytics"><i class="fa-solid fa-chart-line"></i> Analytics</a>
-                <a href="#" class="nav-item" data-target="profile"><i class="fa-solid fa-user"></i> Profile</a>
-            </nav>
-            <a href="#" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
-        </aside>
-
-        <main class="main-content">
-            
-            <section id="dashboard" class="content-view active">
-                <div class="welcome-header">
-                    <h1>Welcome User</h1>
-                    <p>Continue your preparation journey.</p>
+            <div class="sidebar-top">
+                <div class="logo">
+                    <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <span>StudyPlanner</span>
                 </div>
 
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" data-target="dashboard">
+                        <i class="fa-solid fa-house"></i> Dashboard
+                    </a>
+                    <a href="#" class="nav-item" data-target="ai-interview">
+                        <i class="fa-solid fa-microphone"></i> AI Interview
+                        <i class="fa-solid fa-sparkles nav-sparkle"></i>
+                    </a>
+                    <a href="#" class="nav-item" data-target="exam-prep">
+                        <i class="fa-solid fa-book-open"></i> Exam Prep
+                    </a>
+                    <a href="#" class="nav-item" data-target="coding-practice">
+                        <i class="fa-solid fa-code"></i> Coding Practice
+                    </a>
+                    <a href="#" class="nav-item" data-target="resume-analyzer">
+                        <i class="fa-regular fa-file-lines"></i> Resume Analyzer
+                    </a>
+                    <a href="#" class="nav-item" data-target="analytics">
+                        <i class="fa-solid fa-chart-line"></i> Analytics
+                    </a>
+                    <a href="#" class="nav-item" data-target="profile">
+                        <i class="fa-regular fa-user"></i> Profile
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="user-mini-card">
+                    <div class="avatar-circle" id="sidebarAvatar">U</div>
+                    <div class="user-mini-info">
+                        <div class="user-mini-row">
+                            <span class="user-mini-name" id="sidebarName">User</span>
+                            <span class="badge-premium">Pro</span>
+                        </div>
+                        <span class="user-mini-email" id="sidebarEmail">user@email.com</span>
+                    </div>
+                </div>
+                <a href="#" class="logout-btn" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="globalSearch" placeholder="Search topics, coding problems, AI modules... (⌘K)">
+                </div>
+
+                <div class="topbar-right">
+                    <div class="pill pill-neutral">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="todayDate">Today</span>
+                    </div>
+                    <div class="pill pill-streak">
+                        <i class="fa-solid fa-fire"></i>
+                        <span id="streakBadge">1-Day Streak</span>
+                    </div>
+                    <div class="pill pill-target">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <span id="targetRoleBadge">Target Role</span>
+                    </div>
+                    <div class="avatar-circle topbar-avatar" id="topbarAvatar">U</div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard" class="content-view active">
+                <div class="welcome-header">
+                    <h1 id="welcomeHeading">Welcome User</h1>
+                    <div class="welcome-subrow">
+                        <p>Continue your preparation journey.</p>
+                        <span class="journey-badge">AI Optimized Workspace</span>
+                    </div>
+                </div>
+
+                <!-- KPI Summary Row -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label"><i class="fa-regular fa-clock icon-teal"></i> Focus Target</span>
+                        <div class="kpi-value" id="kpiFocusText">0 / 120 mins</div>
+                        <span class="kpi-sub">Track sessions automatically</span>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <span class="kpi-label"><i class="fa-solid fa-bullseye icon-teal"></i> Study Objectives</span>
+                            <span class="status-chip" id="kpiTaskChip">Active</span>
+                        </div>
+                        <div class="kpi-value" id="kpiProgressText">0% Done</div>
+                        <span class="kpi-sub">Synced with Study Planner</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label"><i class="fa-solid fa-user-check icon-teal"></i> Interview Readiness</span>
+                        <div class="kpi-value" id="kpiReadinessScore">0% Score</div>
+                        <span class="kpi-sub" id="kpiReadinessSub">Syncing prep metrics...</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label"><i class="fa-solid fa-bolt icon-amber"></i> Next AI Mock</span>
+                        <div class="kpi-value" id="nextMockTitle">System Design</div>
+                        <span class="kpi-sub">Ready when you are</span>
+                    </div>
+                </div>
+
+                <!-- Main Productivity Grid -->
                 <div class="productivity-section">
-                    
+
+                    <!-- Focus Timer Widget -->
                     <div class="timer-widget">
-                        <h2>Focus Timer</h2>
-                        <p class="subtitle">Customize your study intervals and track sessions automatically.</p>
-                        
+                        <div class="widget-head">
+                            <div>
+                                <h2><i class="fa-regular fa-clock icon-teal"></i> Focus Timer</h2>
+                                <p class="subtitle">Customize your study intervals and track sessions automatically.</p>
+                            </div>
+                            <i class="fa-solid fa-sparkles sparkle-amber"></i>
+                        </div>
+
                         <div class="timer-presets">
                             <button class="preset-btn active" data-time="1500">Work Presets</button>
                             <button class="preset-btn" data-time="300">Short Break</button>
@@ -46,19 +148,10 @@
                         </div>
 
                         <div class="timer-display-container">
-                            <div class="timer-setup">
-                                <label for="subjectSelect">Subject Association</label>
-                                <select id="subjectSelect">
-                                    <option value="General Focus">General Focus</option>
-                                    <option value="Coding Practice">Coding Practice</option>
-                                    <option value="Exam Revision">Exam Revision</option>
-                                    <option value="Interview prep">Interview Prep</option>
-                                </select>
-                            </div>
-
                             <div class="timer-circle-wrapper">
                                 <div class="timer-circle">
                                     <span id="timeDisplay">25:00</span>
+                                    <small class="timer-sub-label" id="timerModeLabel">Focus Session</small>
                                 </div>
                                 <div class="timer-controls">
                                     <button id="resetTimerBtn" title="Reset"><i class="fa-solid fa-arrow-rotate-left"></i></button>
@@ -66,54 +159,113 @@
                                     <button id="skipTimerBtn" title="Skip"><i class="fa-solid fa-forward-step"></i></button>
                                 </div>
                             </div>
+
+                            <div class="timer-setup">
+                                <label for="subjectSelect">SUBJECT ASSOCIATION</label>
+                                <select id="subjectSelect">
+                                    <option value="General Focus">General Focus</option>
+                                    <option value="Coding Practice">Coding Practice</option>
+                                    <option value="Exam Revision">Exam Revision</option>
+                                    <option value="Interview prep">Interview Prep</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="planner-widget">
-                        <h2>Study Planner & Progress</h2>
-                        <div class="progress-container">
-                            <div class="progress-info">
-                                <span>Daily Target Completion</span>
-                                <span id="progressPercent">0%</span>
+                    <!-- Right Column: Study Planner + Recommended -->
+                    <div class="right-column-stack">
+                        <div class="planner-widget">
+                            <div class="widget-head">
+                                <div>
+                                    <h2><i class="fa-regular fa-calendar-check icon-teal"></i> Study Planner & Progress</h2>
+                                    <p class="subtitle">Daily Target Completion</p>
+                                </div>
+                                <i class="fa-solid fa-sparkles sparkle-amber"></i>
                             </div>
-                            <div class="progress-bar-bg">
-                                <div id="progressBar" class="progress-bar-fill" style="width: 0%;"></div>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span>Completion</span>
+                                    <span id="progressPercent">0%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div id="progressBar" class="progress-bar-fill" style="width: 0%;"></div>
+                                </div>
                             </div>
+
+                            <form id="todoForm" class="todo-input-group">
+                                <input type="text" id="todoInput" placeholder="Add a specific study objective..." required>
+                                <button type="submit" title="Add Objective"><i class="fa-solid fa-plus"></i></button>
+                            </form>
+
+                            <ul id="todoList" class="todo-list"></ul>
                         </div>
 
-                        <form id="todoForm" class="todo-input-group">
-                            <input type="text" id="todoInput" placeholder="Add a specific study objective..." required>
-                            <button type="submit"><i class="fa-solid fa-plus"></i></button>
-                        </form>
+                        <!-- Quick Launch Recommended Cards -->
+                        <div class="recommended-widget">
+                            <h3 class="section-eyebrow">RECOMMENDED FOR YOU</h3>
+                            <div class="rec-grid">
+                                <div class="rec-card">
+                                    <div class="rec-top">
+                                        <div>
+                                            <h4>AI Mock Interview</h4>
+                                            <p>System Design & Behavioral</p>
+                                        </div>
+                                        <i class="fa-solid fa-microphone rec-icon"></i>
+                                    </div>
+                                    <button type="button" class="rec-btn" data-open-tab="ai-interview">Start Interview</button>
+                                </div>
 
-                        <ul id="todoList" class="todo-list">
-                            </ul>
+                                <div class="rec-card">
+                                    <div class="rec-top">
+                                        <div>
+                                            <h4>Coding Practice</h4>
+                                            <p>DSA & Top Questions</p>
+                                        </div>
+                                        <i class="fa-solid fa-code rec-icon"></i>
+                                    </div>
+                                    <button type="button" class="rec-btn" data-open-tab="coding-practice">Solve Now</button>
+                                </div>
+
+                                <div class="rec-card">
+                                    <div class="rec-top">
+                                        <div>
+                                            <h4>Exam Prep</h4>
+                                            <p>Core CS & Mock Tests</p>
+                                        </div>
+                                        <i class="fa-solid fa-book-open rec-icon"></i>
+                                    </div>
+                                    <button type="button" class="rec-btn" data-open-tab="exam-prep">Resume Prep</button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                 </div>
             </section>
 
-            <section id="ai-interview" class="content-view">
+            <!-- Embedded Iframe Views -->
+            <section id="ai-interview" class="content-view iframe-view">
                 <iframe src="interview.html" id="interviewFrame" class="embedded-view-frame" title="AI Interview Panel"></iframe>
             </section>
 
-            <section id="exam-prep" class="content-view">
+            <section id="exam-prep" class="content-view iframe-view">
                 <iframe src="exam.html" id="examFrame" class="embedded-view-frame" title="Exam Preparation"></iframe>
             </section>
 
-            <section id="coding-practice" class="content-view">
+            <section id="coding-practice" class="content-view iframe-view">
                 <iframe src="coding.html" id="codingFrame" class="embedded-view-frame" title="Coding Practice Hub"></iframe>
             </section>
 
-            <section id="resume-analyzer" class="content-view">
+            <section id="resume-analyzer" class="content-view iframe-view">
                 <iframe src="resume.html" id="resumeFrame" class="embedded-view-frame" title="Resume Analyzer Engine"></iframe>
             </section>
 
-            <section id="analytics" class="content-view">
+            <section id="analytics" class="content-view iframe-view">
                 <iframe src="analytics.html" id="analyticsFrame" class="embedded-view-frame" title="Performance Analytics Dashboard"></iframe>
             </section>
 
-            <section id="profile" class="content-view">
+            <section id="profile" class="content-view iframe-view">
                 <iframe src="profile.html" id="profileFrame" class="embedded-view-frame" title="Account Profile Settings"></iframe>
             </section>
 
