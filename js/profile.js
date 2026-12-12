@@ -46,6 +46,18 @@ function getInitials(name) {
         .join("") || "U";
 }
 
+function setSelectValue(selectEl, value) {
+    if (!selectEl || !value) return;
+    const exists = Array.from(selectEl.options).some(opt => opt.value === value);
+    if (!exists) {
+        const opt = document.createElement("option");
+        opt.value = value;
+        opt.textContent = value;
+        selectEl.appendChild(opt);
+    }
+    selectEl.value = value;
+}
+
 function renderProfileUI(user) {
     const name = user.name || "User";
     const email = user.email || "";
@@ -63,6 +75,14 @@ function renderProfileUI(user) {
     if (roleEl) roleEl.textContent = role;
     if (companyEl) companyEl.textContent = company;
     if (avatar) avatar.textContent = getInitials(name);
+
+    // Sync visible form inputs with latest saved values
+    const editName = document.getElementById("editName");
+    const editEmail = document.getElementById("editEmail");
+    if (editName) editName.value = name;
+    if (editEmail) editEmail.value = email;
+    setSelectValue(document.getElementById("editRole"), role);
+    setSelectValue(document.getElementById("editCompany"), company);
 }
 
 function syncParentDashboard(user) {
@@ -121,6 +141,7 @@ async function loadProfile() {
         localStorage.setItem("userCompany", user.company);
 
         renderProfileUI(user);
+        syncParentDashboard(user);
     } catch (err) {
         if (err.message === "Session expired" || err.message === "Missing authentication token") return;
         console.error(err);
@@ -156,41 +177,23 @@ async function loadProfileStats() {
     }
 }
 
-function setSelectValue(selectEl, value) {
-    if (!selectEl || !value) return;
-    const exists = Array.from(selectEl.options).some(opt => opt.value === value);
-    if (!exists) {
-        const opt = document.createElement("option");
-        opt.value = value;
-        opt.textContent = value;
-        selectEl.appendChild(opt);
-    }
-    selectEl.value = value;
-}
-
 function toggleEditMode(showEdit) {
-    const viewSection = document.getElementById("profileView");
+    // Keep the always-editable card visible in the redesigned StudyPlanner Profile UI
     const editSection = document.getElementById("profileEdit");
-    if (!viewSection || !editSection) return;
+    if (editSection) editSection.classList.remove("hidden");
 
     if (showEdit) {
-        const editName = document.getElementById("editName");
-        const editEmail = document.getElementById("editEmail");
         const nameEl = document.getElementById("userName");
         const emailEl = document.getElementById("userEmail");
         const roleEl = document.getElementById("userRole");
         const companyEl = document.getElementById("userCompany");
 
+        const editName = document.getElementById("editName");
+        const editEmail = document.getElementById("editEmail");
         if (editName && nameEl) editName.value = nameEl.textContent.trim();
         if (editEmail && emailEl) editEmail.value = emailEl.textContent.trim();
         if (roleEl) setSelectValue(document.getElementById("editRole"), roleEl.textContent.trim());
         if (companyEl) setSelectValue(document.getElementById("editCompany"), companyEl.textContent.trim());
-
-        viewSection.classList.add("hidden");
-        editSection.classList.remove("hidden");
-    } else {
-        editSection.classList.add("hidden");
-        viewSection.classList.remove("hidden");
     }
 }
 
@@ -232,7 +235,7 @@ async function saveProfileChanges() {
         try {
             data = rawText ? JSON.parse(rawText) : {};
         } catch {
-            throw new Error(`Unexpected server response (HTTP ${res.status}). Make sure Flask was restarted after updating auth.py.`);
+            throw new Error(`Unexpected server response (HTTP ${res.status}). Make sure backend server is running.`);
         }
 
         if (!res.ok) {
@@ -249,19 +252,18 @@ async function saveProfileChanges() {
 
         renderProfileUI(user);
         syncParentDashboard(user);
-        toggleEditMode(false);
     } catch (err) {
         if (err.message === "Session expired" || err.message === "Missing authentication token") return;
         console.error("Save profile error:", err);
         alert(
             err instanceof TypeError
-                ? "Cannot reach Flask backend at http://127.0.0.1:5000. Check that python app.py is running."
+                ? "Cannot reach backend at http://127.0.0.1:5000. Check that your server is running."
                 : err.message
         );
     } finally {
         if (saveBtn) {
             saveBtn.disabled = false;
-            saveBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Save Changes`;
+            saveBtn.textContent = "Save Changes";
         }
     }
 }

@@ -1,196 +1,202 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Profile Settings - StudyPlanner</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fdf4eb;--card:#fff;--field:#fbf2e8;--line:#eadfce;--text:#1f2937;--muted:#6b7280;--green:#3f9576}
-body.dark{--bg:#17201e;--card:#212c29;--field:#2a3733;--line:#3b4a45;--text:#eef2f0;--muted:#a3b1ac}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:14px Inter,sans-serif;padding:24px}
-main{max-width:1100px;margin:auto}
-h3{font-size:15px;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.hero{padding:0;overflow:hidden;margin-bottom:16px}
-.banner{height:90px;position:relative;background:linear-gradient(100deg,#3f9576,#f6dc63 65%,#f7b357)}
-.banner button{position:absolute;top:12px;right:12px}
-.who{display:flex;gap:18px;align-items:flex-end;padding:0 20px 16px;flex-wrap:wrap}
-.photo{margin-top:-55px;text-align:center;position:relative}
-#profileAvatar{width:104px;height:104px;margin:0 auto 6px;border-radius:50%;border:4px solid var(--card);background:var(--green) center/cover;color:#fff;font-size:30px;font-weight:800;display:grid;place-items:center}
-#profileAvatar.has-photo{background-image:var(--photo);color:transparent}
-.info{flex:1;min-width:200px} .info h2{font-size:22px} .info p{color:var(--muted);margin-top:4px}
-.ready{background:#e3f3ec;color:#2f7d61;border-radius:20px;padding:6px 12px;font-weight:600;font-size:12px}
-.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
-.side{display:grid;gap:16px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.wide{grid-column:1/-1}
-label{display:block;font-weight:600;font-size:12px}
-input,select,textarea{width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--field);color:var(--text);font:inherit}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.row select{width:160px;margin:0}
-.row input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--green)}
-button{font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
-button.primary,button.on{background:var(--green);color:#fff;border-color:var(--green)}
-.actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px}
-[hidden],.data{display:none!important}
-@media(max-width:800px){.grid,.fields{grid-template-columns:1fr}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings - StudyPlanner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/theme.js"></script>
 </head>
 <body>
-<main>
+    <main class="profile-shell">
 
-  <section class="card hero">
-    <div class="banner"><button type="button" id="photoRemove" hidden>Remove</button></div>
-    <div class="who">
-      <div class="photo">
-        <div id="profileAvatar">U</div>
-        <button type="button" id="photoBtn">📷 Change Photo</button>
-        <input type="file" id="photoInput" accept="image/*" hidden>
-      </div>
-      <div class="info"><h2 id="userName">User Name</h2><p id="summary"></p></div>
-      <span class="ready" id="ready"></span>
-    </div>
-  </section>
+        <!-- Page Header -->
+        <header class="page-header">
+            <h1>Profile Settings</h1>
+            <p>Manage your student details, target placement role, and prep preferences.</p>
+        </header>
 
-  <div class="grid">
-    <section class="card" id="profileEdit">
-      <h3>Personal &amp; Career Information</h3>
-      <div class="fields">
-        <label>Full Name<input id="editName"></label>
-        <label>Email Address<input type="email" id="editEmail"></label>
-        <label>Target Role<select id="editRole">
-          <option>Frontend Developer</option><option>Backend Developer</option><option>Full Stack Developer</option><option>Software Engineer</option><option>Data Analyst</option>
-        </select></label>
-        <label>Target Company<select id="editCompany">
-          <option>TCS</option><option>Infosys</option><option>Wipro</option><option>Accenture</option><option>Cognizant</option><option>Google</option><option>Amazon</option><option>Microsoft</option>
-        </select></label>
-        <label>College &amp; Branch<input id="college" data-extra placeholder="e.g. B.Tech CSE"></label>
-        <label>Exam Track<input id="track" data-extra placeholder="e.g. Campus Placements"></label>
-        <label class="wide">Core CS Skills &amp; Bio<textarea id="skills" data-extra rows="3" placeholder="Python, DSA, DBMS"></textarea></label>
-      </div>
-    </section>
+        <!-- Hero Profile Banner Card -->
+        <section class="card hero">
+            <div class="banner">
+                <svg class="banner-waves" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0,32 C280,115 540,-10 860,65 C1020,102 1120,78 1200,48 L1200,140 L0,140 Z" fill="rgba(255,255,255,0.16)"/>
+                    <path d="M0,78 C340,15 680,125 1200,28 L1200,140 L0,140 Z" fill="rgba(255,255,255,0.12)"/>
+                </svg>
+                <button type="button" id="photoRemove" class="banner-remove-btn" hidden>Remove</button>
+            </div>
 
-    <div class="side">
-      <section class="card">
-        <h3>Prep Preferences</h3>
-        <div class="row">Daily Study Goal<select id="goal" data-extra><option>2 Hours / Day</option><option>4 Hours / Day</option><option>6 Hours / Day</option></select></div>
-        <div class="row">Interview Mode<select id="mode" data-extra><option>Technical + HR</option><option>Technical</option><option>HR</option></select></div>
-        <div class="row">Theme<span><button type="button" data-theme="light">Warm Cream</button> <button type="button" data-theme="dark">Dark</button></span></div>
-      </section>
-      <section class="card">
-        <h3>Security Status</h3>
-        <label class="row">Reset Password via OTP<input type="checkbox" id="otp" data-extra></label>
-      </section>
-      <section class="card">
-        <h3>Connected Accounts</h3>
-        <div class="row">Google <button type="button" disabled>Not connected</button></div>
-        <div class="row">GitHub <button type="button" disabled>Not connected</button></div>
-      </section>
-    </div>
-  </div>
+            <div class="who">
+                <div class="photo">
+                    <div id="profileAvatar">U</div>
+                    <button type="button" id="photoBtn" class="photo-upload-btn">
+                        <i class="fa-solid fa-camera"></i> Change Photo
+                    </button>
+                    <input type="file" id="photoInput" accept="image/*" hidden>
+                </div>
 
-  <div class="actions">
-    <span id="saved" role="status"></span>
-    <button type="button" id="cancelEditBtn">Cancel</button>
-    <button type="button" class="primary" id="saveProfileBtn" onclick="saveProfileChanges()">Save Changes</button>
-  </div>
+                <div class="info">
+                    <h2 id="userName">User Name</h2>
+                    <p id="summary">@user • Target: Frontend Developer @ Google</p>
+                </div>
 
-  <!-- Hidden elements that profile.js reads and writes -->
-  <div class="data">
-    <div id="profileView"></div>
-    <span id="userEmail">user@email.com</span><span id="userRole">Frontend Developer</span><span id="userCompany">Google</span>
-    <span id="statInterviews">0</span><span id="statExamScore">0%</span><span id="statCodingAttempts">0</span>
-  </div>
-</main>
+                <div class="ready" id="readyBadge">
+                    <svg class="ready-ring" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+                        <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="2.6"/>
+                        <circle id="readyRingCircle" cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.6"
+                                stroke-dasharray="47.12" stroke-dashoffset="23.56" stroke-linecap="round"
+                                transform="rotate(-90 10 10)"/>
+                    </svg>
+                    <span id="ready">50% Profile Ready</span>
+                </div>
+            </div>
+        </section>
 
-<script src="js/profile.js?v=2.0"></script>
-<script>
-(function () {
-  const $ = id => document.getElementById(id);
-  const extras = document.querySelectorAll('[data-extra]');
-  const email = () => $('userEmail').textContent.trim();
-  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  const set = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
-  let photo = null;
+        <!-- Two-Column Settings Layout -->
+        <div class="grid">
+            <!-- Left Column: Personal & Career Information -->
+            <section class="card" id="profileEdit">
+                <h3>Personal &amp; Career Information</h3>
+                <div class="fields">
+                    <label>
+                        Full Name
+                        <input type="text" id="editName" placeholder="Enter your full name">
+                    </label>
 
-  function theme(name) {
-    document.body.classList.toggle('dark', name === 'dark');
-    document.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('on', b.dataset.theme === name));
-  }
+                    <label>
+                        Email Address
+                        <div class="input-with-badge">
+                            <input type="email" id="editEmail" placeholder="you@example.com">
+                            <span class="verified-pill" id="emailVerifiedBadge">
+                                <i class="fa-solid fa-circle-check"></i> Verified
+                            </span>
+                        </div>
+                    </label>
 
-  function showPhoto(data) {
-    photo = data;
-    $('profileAvatar').classList.toggle('has-photo', !!data);
-    if (data) $('profileAvatar').style.setProperty('--photo', 'url("' + data + '")');
-    $('photoRemove').hidden = !data;
-    set('currentProfilePhoto', data);
-  }
+                    <label>
+                        Target Role
+                        <select id="editRole">
+                            <option value="Frontend Developer">Frontend Developer</option>
+                            <option value="Backend Developer">Backend Developer</option>
+                            <option value="Full Stack Developer">Full Stack Developer</option>
+                            <option value="Software Development Engineer">Software Development Engineer</option>
+                            <option value="Software Engineer">Software Engineer</option>
+                            <option value="Data Analyst">Data Analyst</option>
+                        </select>
+                    </label>
 
-  function summary() {
-    $('summary').textContent = ['@' + email().split('@')[0], $('college').value,
-      'Target: ' + $('userRole').textContent + ' @ ' + $('userCompany').textContent].filter(Boolean).join(' • ');
-    const list = [$('editName').value, $('editEmail').value, $('college').value, $('track').value, $('skills').value, photo];
-    $('ready').textContent = Math.round(list.filter(Boolean).length / list.length * 100) + '% Profile Ready';
-  }
+                    <label>
+                        Target Company
+                        <select id="editCompany">
+                            <option value="Google">Google</option>
+                            <option value="Amazon">Amazon</option>
+                            <option value="Microsoft">Microsoft</option>
+                            <option value="TCS">TCS</option>
+                            <option value="Infosys">Infosys</option>
+                            <option value="Wipro">Wipro</option>
+                            <option value="Accenture">Accenture</option>
+                            <option value="Cognizant">Cognizant</option>
+                        </select>
+                    </label>
 
-  function load() {
-    $('editName').value = $('userName').textContent.trim();
-    $('editEmail').value = email();
-    $('editRole').value = $('userRole').textContent.trim();
-    $('editCompany').value = $('userCompany').textContent.trim();
-    let saved = {};
-    try { saved = JSON.parse(get('profileExtras:' + email())) || {}; } catch (e) {}
-    extras.forEach(el => {
-      if (el.type === 'checkbox') el.checked = !!saved[el.id];
-      else el.value = saved[el.id] || (el.tagName === 'SELECT' ? el.options[0].value : '');
-    });
-    theme(get('profileTheme') || 'light');
-    showPhoto(get('profilePhoto:' + email()));
-    summary();
-  }
+                    <label>
+                        College &amp; Branch
+                        <input type="text" id="college" data-extra placeholder="e.g. B.Tech Computer Science">
+                    </label>
 
-  $('photoBtn').onclick = () => $('photoInput').click();
-  $('photoInput').onchange = () => {
-    const file = $('photoInput').files[0];
-    $('photoInput').value = '';
-    if (!file) return;
-    const img = new Image();
-    img.onload = () => {
-      const side = Math.min(img.width, img.height);
-      const c = document.createElement('canvas');
-      c.width = c.height = 300;
-      c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 300, 300);
-      URL.revokeObjectURL(img.src);
-      showPhoto(c.toDataURL('image/jpeg', 0.85));
-      set('profilePhoto:' + email(), photo);
-      summary();
-    };
-    img.onerror = () => alert('Please choose a JPG or PNG image.');
-    img.src = URL.createObjectURL(file);
-  };
-  $('photoRemove').onclick = () => { set('profilePhoto:' + email(), null); showPhoto(null); summary(); };
+                    <label>
+                        Exam Track
+                        <input type="text" id="track" data-extra placeholder="e.g. GATE CSE &amp; Campus Placements">
+                    </label>
 
-  document.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { theme(b.dataset.theme); set('profileTheme', b.dataset.theme); });
+                    <label class="wide">
+                        Core CS Skills &amp; Bio
+                        <textarea id="skills" data-extra rows="3" placeholder="Python, DSA, DBMS, Operating Systems, SQL, React"></textarea>
+                    </label>
+                </div>
+            </section>
 
-  $('saveProfileBtn').addEventListener('click', () => {
-    const who = $('editEmail').value.trim() || email();
-    const data = {};
-    extras.forEach(el => data[el.id] = el.type === 'checkbox' ? el.checked : el.value);
-    set('profileExtras:' + who, JSON.stringify(data));
-    if (photo) set('profilePhoto:' + who, photo);
-    $('saved').textContent = 'Saved';
-    setTimeout(() => $('saved').textContent = '', 2000);
-    summary();
-  });
-  $('cancelEditBtn').onclick = load;
+            <!-- Right Column: Prep Preferences & Connected Accounts -->
+            <div class="side">
+                <section class="card">
+                    <h3>Prep Preferences</h3>
+                    <div class="row">
+                        <span>Daily Study Goal</span>
+                        <select id="goal" data-extra>
+                            <option value="2 Hours / Day">2 Hours / Day</option>
+                            <option value="4 Hours / Day">4 Hours / Day</option>
+                            <option value="6 Hours / Day">6 Hours / Day</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <span>Interview Mode</span>
+                        <select id="mode" data-extra>
+                            <option value="Technical + HR">Technical + HR</option>
+                            <option value="Technical">Technical</option>
+                            <option value="HR">HR</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <span>Theme</span>
+                        <div class="theme-toggle-group">
+                            <button type="button" data-theme="light">
+                                <i class="fa-regular fa-sun"></i> Warm Cream
+                            </button>
+                            <button type="button" data-theme="dark">
+                                <i class="fa-regular fa-moon"></i> Dark
+                            </button>
+                        </div>
+                    </div>
+                </section>
 
-  const watch = new MutationObserver(load);
-  ['userName', 'userEmail', 'userRole', 'userCompany'].forEach(id =>
-    watch.observe($(id), { childList: true, characterData: true, subtree: true }));
-  load();
-})();
-</script>
+                <section class="card">
+                    <h3>Connected Accounts</h3>
+                    <div class="connected-pills">
+                        <button type="button" id="googleConnectBtn" class="account-chip" disabled>
+                            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                                <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
+                                <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 19.9 7.4 23 12 23z"/>
+                            </svg>
+                            <span id="googleStatusText">Not connected</span>
+                        </button>
+
+                        <button type="button" id="githubConnectBtn" class="account-chip" disabled>
+                            <i class="fa-brands fa-github"></i>
+                            <span id="githubStatusText">Not connected</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Bottom Action Buttons -->
+        <div class="actions">
+            <span id="saved" role="status"></span>
+            <button type="button" id="cancelEditBtn" class="cancel-btn">Cancel</button>
+            <button type="button" class="primary" id="saveProfileBtn" onclick="saveProfileChanges()">Save Changes</button>
+        </div>
+
+        <!-- Hidden State Elements Read/Written by js/profile.js -->
+        <div class="data" aria-hidden="true">
+            <div id="profileView"></div>
+            <span id="userEmail">user@email.com</span>
+            <span id="userRole">Frontend Developer</span>
+            <span id="userCompany">Google</span>
+            <span id="statInterviews">0</span>
+            <span id="statExamScore">0%</span>
+            <span id="statCodingAttempts">0</span>
+        </div>
+
+    </main>
+
+    <script src="js/profile.js?v=2.0"></script>
+    <script src="js/profile-ui.js"></script>
 </body>
 </html>

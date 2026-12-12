@@ -1,0 +1,430 @@
+/* css/theme.css — Complete Site-Wide Dark Mode for StudyPlanner (Dashboard + All Iframes) */
+
+html[data-theme="dark"],
+body.dark,
+body.dark-mode {
+    --sp-bg: #11161B;
+    --sp-surface: #182026;
+    --sp-soft: #1F2932;
+    --sp-elevated: #25313C;
+    --sp-border: #2E3B47;
+    --sp-text: #F1F5F9;
+    --sp-muted: #94A3B8;
+    --sp-teal: #419577;
+    --sp-teal-dark: #2F735B;
+    --sp-teal-bright: #6EE7B7;
+    --sp-amber: #F5AB41;
+
+    /* Override CSS variables across dashboard.css, exam.css, coding.css, resume.css, analytics.css, interview.css */
+    --bg: #11161B;
+    --bg-cream: #11161B;
+    --bg-main: #11161B;
+    --bg-surface: #182026;
+    --bg-card: #182026;
+    --card-bg: #182026;
+    --card: #182026;
+    --surface: #182026;
+    --bg-soft: #1F2932;
+    --soft-cream: #1F2932;
+    --field: #1F2932;
+    --border-color: #2E3B47;
+    --border: #2E3B47;
+    --line: #2E3B47;
+    --text-primary: #F1F5F9;
+    --text-dark: #F1F5F9;
+    --text: #F1F5F9;
+    --brand-slate: #F8FAFC;
+    --text-muted: #94A3B8;
+    --muted: #94A3B8;
+}
+
+/* =========================================================
+   1. GLOBAL PAGE & TYPOGRAPHY BASELINE
+   ========================================================= */
+html[data-theme="dark"] body,
+html[data-theme="dark"] .dashboard-container,
+html[data-theme="dark"] .main-content,
+html[data-theme="dark"] .content-view,
+html[data-theme="dark"] .page-wrapper,
+html[data-theme="dark"] .container,
+html[data-theme="dark"] main {
+    background-color: var(--sp-bg) !important;
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] label,
+html[data-theme="dark"] strong {
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] .subtitle,
+html[data-theme="dark"] .text-muted,
+html[data-theme="dark"] .kpi-sub,
+html[data-theme="dark"] .kpi-label,
+html[data-theme="dark"] .section-eyebrow {
+    color: var(--sp-muted) !important;
+}
+
+/* Universal Surface Catch-All for Any Card / Panel / Box Class */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .box,
+html[data-theme="dark"] [class*="-card"],
+html[data-theme="dark"] [class*="-panel"],
+html[data-theme="dark"] [class*="-widget"],
+html[data-theme="dark"] [class*="-box"]:not(.search-box):not(.checkbox) {
+    background-color: var(--sp-surface) !important;
+    border-color: var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+/* =========================================================
+   2. SIDEBAR, TOPBAR & DASHBOARD WIDGETS
+   ========================================================= */
+html[data-theme="dark"] .sidebar {
+    background-color: var(--sp-surface) !important;
+    border-right: 1px solid var(--sp-border) !important;
+}
+
+html[data-theme="dark"] .logo {
+    color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] .nav-item {
+    color: var(--sp-muted) !important;
+}
+
+html[data-theme="dark"] .nav-item:hover {
+    background-color: var(--sp-soft) !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .nav-item.active {
+    background-color: var(--sp-teal) !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .sidebar-bottom {
+    border-top-color: var(--sp-border) !important;
+}
+
+html[data-theme="dark"] .user-mini-card {
+    background-color: var(--sp-soft) !important;
+    border-color: var(--sp-border) !important;
+}
+
+/* Fix Pro Badge in Sidebar */
+html[data-theme="dark"] .badge-premium {
+    background-color: rgba(245, 171, 65, 0.22) !important;
+    border: 1px solid rgba(245, 171, 65, 0.45) !important;
+    color: #FCD34D !important;
+}
+
+html[data-theme="dark"] .logout-btn {
+    color: #F87171 !important;
+}
+
+html[data-theme="dark"] .logout-btn:hover {
+    background-color: rgba(248, 113, 113, 0.12) !important;
+}
+
+html[data-theme="dark"] .topbar {
+    background-color: var(--sp-surface) !important;
+    border-bottom: 1px solid var(--sp-border) !important;
+}
+
+html[data-theme="dark"] .search-box {
+    background-color: var(--sp-soft) !important;
+    border: 1px solid var(--sp-border) !important;
+}
+
+html[data-theme="dark"] .search-box input {
+    background: transparent !important;
+    border: none !important;
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] .pill,
+html[data-theme="dark"] .pill-neutral,
+html[data-theme="dark"] .pill-streak,
+html[data-theme="dark"] .pill-target {
+    background-color: var(--sp-soft) !important;
+    border-color: var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] .kpi-value {
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .journey-badge {
+    background-color: rgba(65, 149, 119, 0.2) !important;
+    color: var(--sp-teal-bright) !important;
+}
+
+/* Fix White Focus Timer Inner Circle */
+html[data-theme="dark"] .timer-circle,
+html[data-theme="dark"] .timer-circle::before,
+html[data-theme="dark"] .timer-circle::after {
+    background-color: var(--sp-soft) !important;
+    background: var(--sp-soft) !important;
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] #timeDisplay {
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .timer-sub-label {
+    color: var(--sp-muted) !important;
+}
+
+html[data-theme="dark"] .preset-btn {
+    background-color: var(--sp-soft) !important;
+    border-color: var(--sp-border) !important;
+    color: var(--sp-muted) !important;
+}
+
+html[data-theme="dark"] .preset-btn.active {
+    background-color: var(--sp-teal) !important;
+    border-color: var(--sp-teal) !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .timer-controls button:not(.play-btn) {
+    background-color: var(--sp-soft) !important;
+    border-color: var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] .progress-bar-bg {
+    background-color: var(--sp-soft) !important;
+}
+
+html[data-theme="dark"] .todo-list li,
+html[data-theme="dark"] .rec-card {
+    background-color: var(--sp-soft) !important;
+    border-color: var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+/* =========================================================
+   3. ANALYTICS PAGE (Charts & Smart Insights)
+   ========================================================= */
+html[data-theme="dark"] .chart-card,
+html[data-theme="dark"] .analytics-card,
+html[data-theme="dark"] .insights-card,
+html[data-theme="dark"] .insight-item,
+html[data-theme="dark"] .insight-box {
+    background-color: var(--sp-surface) !important;
+    border-color: var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] .insight-item,
+html[data-theme="dark"] .insight-box {
+    background-color: var(--sp-soft) !important;
+}
+
+html[data-theme="dark"] .insight-item p,
+html[data-theme="dark"] .insight-box p,
+html[data-theme="dark"] .insight-text {
+    color: var(--sp-text) !important;
+}
+
+/* =========================================================
+   4. RESUME ANALYZER PAGE (Dropzone & Report Empty State)
+   ========================================================= */
+html[data-theme="dark"] .upload-zone,
+html[data-theme="dark"] .drop-zone,
+html[data-theme="dark"] .file-drop-area,
+html[data-theme="dark"] .report-placeholder,
+html[data-theme="dark"] .empty-report,
+html[data-theme="dark"] .ats-empty-box {
+    background-color: var(--sp-soft) !important;
+    border-color: var(--sp-border) !important;
+    color: var(--sp-muted) !important;
+}
+
+/* =========================================================
+   5. CODING PRACTICE (DSA Sheet Progress, Accordions & Table Links)
+   ========================================================= */
+html[data-theme="dark"] .summary-card,
+html[data-theme="dark"] .filter-bar,
+html[data-theme="dark"] .controls-bar,
+html[data-theme="dark"] .topic-section,
+html[data-theme="dark"] .day-card,
+html[data-theme="dark"] .accordion-item {
+    background-color: var(--sp-surface) !important;
+    border-color: var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] .topic-header,
+html[data-theme="dark"] .day-header,
+html[data-theme="dark"] .accordion-header {
+    background-color: var(--sp-soft) !important;
+    border-color: var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] table,
+html[data-theme="dark"] thead,
+html[data-theme="dark"] tbody,
+html[data-theme="dark"] tr,
+html[data-theme="dark"] th,
+html[data-theme="dark"] td {
+    background-color: var(--sp-surface) !important;
+    border-color: var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] th {
+    background-color: var(--sp-soft) !important;
+    color: var(--sp-muted) !important;
+}
+
+/* Fix Invisible Dark Problem Names in DSA Table */
+html[data-theme="dark"] td a,
+html[data-theme="dark"] .problem-title,
+html[data-theme="dark"] .problem-link {
+    color: #F8FAFC !important;
+    font-weight: 600;
+}
+
+html[data-theme="dark"] td a:hover,
+html[data-theme="dark"] .problem-link:hover {
+    color: var(--sp-teal-bright) !important;
+}
+
+/* Fix Company Tags & LeetCode Button in DSA Table */
+html[data-theme="dark"] .company-tag,
+html[data-theme="dark"] .tag-pill {
+    background-color: var(--sp-soft) !important;
+    border: 1px solid var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] .leetcode-btn,
+html[data-theme="dark"] .practice-btn {
+    background-color: rgba(245, 171, 65, 0.18) !important;
+    border: 1px solid rgba(245, 171, 65, 0.45) !important;
+    color: #FCD34D !important;
+}
+
+html[data-theme="dark"] .expand-btn,
+html[data-theme="dark"] .collapse-btn,
+html[data-theme="dark"] .secondary-btn {
+    background-color: var(--sp-soft) !important;
+    border: 1px solid var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+/* =========================================================
+   6. EXAM PREP (Question Text, A/B/C/D Options & 1-10 Palette)
+   ========================================================= */
+html[data-theme="dark"] .question-text,
+html[data-theme="dark"] .q-text,
+html[data-theme="dark"] .question-body,
+html[data-theme="dark"] .question-card p,
+html[data-theme="dark"] .exam-card p {
+    color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] .option-btn,
+html[data-theme="dark"] .option-item,
+html[data-theme="dark"] .option-card,
+html[data-theme="dark"] .choice-btn,
+html[data-theme="dark"] .options-list button,
+html[data-theme="dark"] .options-grid button {
+    background-color: var(--sp-soft) !important;
+    border: 1px solid var(--sp-border) !important;
+    color: #F1F5F9 !important;
+}
+
+html[data-theme="dark"] .option-btn:hover,
+html[data-theme="dark"] .option-item:hover,
+html[data-theme="dark"] .choice-btn:hover {
+    background-color: var(--sp-elevated) !important;
+    border-color: var(--sp-teal) !important;
+}
+
+html[data-theme="dark"] .option-btn.selected,
+html[data-theme="dark"] .option-item.selected,
+html[data-theme="dark"] .choice-btn.selected {
+    background-color: rgba(65, 149, 119, 0.24) !important;
+    border-color: var(--sp-teal) !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .option-letter,
+html[data-theme="dark"] .opt-badge {
+    background-color: var(--sp-surface) !important;
+    border-color: var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+/* Question Palette 1-10 Buttons & Timer Pill */
+html[data-theme="dark"] .palette-btn,
+html[data-theme="dark"] .palette-grid button,
+html[data-theme="dark"] .q-nav-btn,
+html[data-theme="dark"] .timer-badge,
+html[data-theme="dark"] .exam-timer {
+    background-color: var(--sp-soft) !important;
+    border: 1px solid var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] .palette-btn.current,
+html[data-theme="dark"] .palette-btn.active {
+    background-color: var(--sp-amber) !important;
+    border-color: var(--sp-amber) !important;
+    color: #11161B !important;
+}
+
+html[data-theme="dark"] .palette-btn.answered {
+    background-color: var(--sp-teal) !important;
+    border-color: var(--sp-teal) !important;
+    color: #FFFFFF !important;
+}
+
+/* =========================================================
+   7. AI INTERVIEW SIMULATOR (Prompt Box & Cards)
+   ========================================================= */
+html[data-theme="dark"] .question-display,
+html[data-theme="dark"] .prompt-box,
+html[data-theme="dark"] .interview-prompt,
+html[data-theme="dark"] .progress-track {
+    background-color: var(--sp-soft) !important;
+    border-color: var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] .restart-btn,
+html[data-theme="dark"] .btn-danger-soft {
+    background-color: rgba(239, 68, 68, 0.16) !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    color: #FCA5A5 !important;
+}
+
+/* =========================================================
+   8. UNIVERSAL FORM INPUTS, SELECTS & TEXTAREAS
+   ========================================================= */
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background-color: var(--sp-soft) !important;
+    border-color: var(--sp-border) !important;
+    color: var(--sp-text) !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #64748B !important;
+}

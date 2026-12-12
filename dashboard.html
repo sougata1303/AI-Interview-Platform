@@ -3,20 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InterviewAI Dashboard</title>
+    <title>StudyPlanner Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/profile-dropdown.css">
+    <script src="js/theme.js"></script>
     <style>
-        /* Profile photo in the sidebar and top bar */
-        #sidebarAvatar.has-photo, #topbarAvatar.has-photo {
+        /* Profile photo in the sidebar, top bar, and popover */
+        #sidebarAvatar.has-photo,
+        #topbarAvatar.has-photo,
+        #popoverAvatar.has-photo {
             background-size: cover !important;
             background-position: center !important;
             color: transparent !important;
         }
-        #topbarAvatar { cursor: pointer; }
     </style>
 </head>
 <body>
@@ -96,7 +100,92 @@
                         <i class="fa-solid fa-bullseye"></i>
                         <span id="targetRoleBadge">Target Role</span>
                     </div>
-                    <div class="avatar-circle topbar-avatar" id="topbarAvatar" role="button" tabindex="0" title="Open profile">U</div>
+
+                    <!-- Top-Right Profile Popover Menu -->
+                    <div class="profile-menu-wrapper" id="profileMenuWrapper">
+                        <button type="button" class="topbar-avatar-trigger" id="topbarAvatarBtn" aria-expanded="false" aria-haspopup="true" title="Account menu">
+                            <div class="avatar-circle topbar-avatar" id="topbarAvatar">U</div>
+                            <i class="fa-solid fa-chevron-down avatar-chevron"></i>
+                        </button>
+
+                        <div class="profile-popover" id="profilePopover" role="menu" hidden>
+                            <div class="popover-arrow"></div>
+
+                            <!-- Header: Avatar, Name, Readiness & Change Link -->
+                            <div class="popover-header">
+                                <div class="avatar-circle popover-avatar" id="popoverAvatar">U</div>
+                                <div class="popover-user-meta">
+                                    <div class="popover-name" id="popoverUserName">Sayak Bag</div>
+                                    <div class="popover-status-row">
+                                        <span class="popover-status-text" id="popoverReadinessText">Ready to interview</span>
+                                        <span class="popover-pro-badge">Pro</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="popover-change-btn" id="changeReadinessBtn">Change</button>
+                            </div>
+
+                            <div class="popover-divider"></div>
+
+                            <!-- Personal Section -->
+                            <div class="popover-section">
+                                <div class="popover-section-label">Personal</div>
+
+                                <button type="button" class="popover-item" data-popover-action="edit-profile">
+                                    <i class="fa-regular fa-user"></i>
+                                    <span>Edit profile</span>
+                                </button>
+
+                                <button type="button" class="popover-item popover-theme-row" id="popoverThemeToggle">
+                                    <i class="fa-regular fa-sun" id="popoverThemeIcon"></i>
+                                    <span id="popoverThemeLabel">Theme: Warm Cream</span>
+                                    <span class="popover-theme-pill" id="popoverThemePill">
+                                        <i class="fa-regular fa-moon"></i> Dark
+                                    </span>
+                                </button>
+
+                                <button type="button" class="popover-item" data-popover-action="settings">
+                                    <i class="fa-solid fa-gear"></i>
+                                    <span>Settings</span>
+                                </button>
+
+                                <button type="button" class="popover-item" data-popover-action="notifications">
+                                    <i class="fa-regular fa-bell"></i>
+                                    <span>Notifications</span>
+                                    <span class="popover-dot" id="notifUnreadDot"></span>
+                                </button>
+                            </div>
+
+                            <div class="popover-divider"></div>
+
+                            <!-- Support Section -->
+                            <div class="popover-section">
+                                <div class="popover-section-label">Support</div>
+
+                                <button type="button" class="popover-item" data-popover-action="help">
+                                    <i class="fa-regular fa-circle-question"></i>
+                                    <span>Help</span>
+                                </button>
+
+                                <button type="button" class="popover-item" data-popover-action="status">
+                                    <i class="fa-solid fa-wave-square"></i>
+                                    <span>Status</span>
+                                    <span class="popover-live-status" id="backendStatusBadge">● Online</span>
+                                </button>
+
+                                <button type="button" class="popover-item popover-logout" data-popover-action="logout">
+                                    <i class="fa-solid fa-right-from-bracket"></i>
+                                    <span>Log out</span>
+                                </button>
+                            </div>
+
+                            <!-- Bottom CTA -->
+                            <div class="popover-footer">
+                                <button type="button" class="popover-cta-btn" data-popover-action="start-interview">
+                                    START AI INTERVIEW
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </header>
 
@@ -186,7 +275,7 @@
                         <div class="planner-widget">
                             <div class="widget-head">
                                 <div>
-                                    <h2><i class="fa-regular fa-calendar-check icon-teal"></i> Study Planner & Progress</h2>
+                                    <h2><i class="fa-regular fa-calendar-check icon-teal"></i> Study Planner &amp; Progress</h2>
                                     <p class="subtitle">Daily Target Completion</p>
                                 </div>
                                 <i class="fa-solid fa-sparkles sparkle-amber"></i>
@@ -218,7 +307,7 @@
                                     <div class="rec-top">
                                         <div>
                                             <h4>AI Mock Interview</h4>
-                                            <p>System Design & Behavioral</p>
+                                            <p>System Design &amp; Behavioral</p>
                                         </div>
                                         <i class="fa-solid fa-microphone rec-icon"></i>
                                     </div>
@@ -229,7 +318,7 @@
                                     <div class="rec-top">
                                         <div>
                                             <h4>Coding Practice</h4>
-                                            <p>DSA & Top Questions</p>
+                                            <p>DSA &amp; Top Questions</p>
                                         </div>
                                         <i class="fa-solid fa-code rec-icon"></i>
                                     </div>
@@ -240,7 +329,7 @@
                                     <div class="rec-top">
                                         <div>
                                             <h4>Exam Prep</h4>
-                                            <p>Core CS & Mock Tests</p>
+                                            <p>Core CS &amp; Mock Tests</p>
                                         </div>
                                         <i class="fa-solid fa-book-open rec-icon"></i>
                                     </div>
@@ -282,32 +371,11 @@
     </div>
 
     <script src="js/dashboard.js"></script>
+    <script src="js/profile-dropdown.js"></script>
     <script>
-    (function () {
-        const top = document.getElementById('topbarAvatar');
-        const avatars = [top, document.getElementById('sidebarAvatar')];
-
-        // Show the photo chosen on the profile page
-        function applyPhoto() {
-            let data = null;
-            try { data = localStorage.getItem('currentProfilePhoto'); } catch (e) {}
-            avatars.forEach(el => {
-                el.classList.toggle('has-photo', !!data);
-                el.style.backgroundImage = data ? 'url("' + data + '")' : '';
-            });
-        }
-        window.addEventListener('storage', applyPhoto);
-        applyPhoto();
-
-        // Clicking the top-right picture opens the Profile page
-        const openProfile = () => document.querySelector('.nav-item[data-target="profile"]').click();
-        top.addEventListener('click', openProfile);
-        top.addEventListener('keydown', e => { if (e.key === 'Enter') openProfile(); });
-
-        document.getElementById('logoutBtn').addEventListener('click', () => {
-            try { localStorage.removeItem('currentProfilePhoto'); } catch (e) {}
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            try { localStorage.removeItem("currentProfilePhoto"); } catch (e) {}
         });
-    })();
     </script>
 </body>
 </html>
