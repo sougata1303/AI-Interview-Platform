@@ -3,70 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Log in — StudyAI</title>
+    <title>Log in — StudyPlanner</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/auth.css">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
-    <main class="auth-wrapper">
-        <div class="auth-card">
-            <a href="index.html" class="auth-brand">
-                <span class="brand-mark"><i class="fa-solid fa-book-open"></i></span>
-                <span>StudyAI</span>
+    <main class="shell login" id="authShell">
+        <!-- Left Teal Collage Panel -->
+        <section class="art">
+            <a href="index.html" class="brand">
+                <i class="fa-solid fa-graduation-cap brand-cap"></i>
+                <span>StudyPlanner</span>
             </a>
 
-            <header>
-                <h1>Log in</h1>
-                <p class="auth-sub">Welcome back. Enter your details to continue.</p>
-            </header>
+            <div class="sh s1"></div>
+            <div class="sh s2"></div>
+            <div class="sh s3"></div>
+            <div class="sh s4"></div>
+            <div class="sh s5"></div>
+
+            <div class="copy">
+                <div class="l">
+                    <h2>Good to see you again.</h2>
+                    <p>Your study schedule, PYQs, and mock interview prep are right where you left them.</p>
+                </div>
+                <div class="m">
+                    <h2>Start your prep in a minute.</h2>
+                    <p>Track core CS subjects, company PYQs, and AI mock interviews in one workspace.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Login Form Panel -->
+        <section class="form-side">
+            <div class="switch" role="tablist">
+                <span class="pill"></span>
+                <button type="button" role="tab" aria-selected="true">Log in</button>
+                <button type="button" role="tab" aria-selected="false" onclick="switchToSignup()">Sign up</button>
+            </div>
+
+            <h1>Welcome back</h1>
+            <p class="sub">Log in to continue to your StudyPlanner workspace.</p>
+
+            <div id="googleBtnContainer" class="google-btn-wrap"></div>
+
+            <div class="or">or use your email</div>
 
             <form onsubmit="event.preventDefault(); loginUser();">
                 <div class="field">
-                    <label for="email">Email address</label>
-                    <input type="email" id="email" placeholder="you@example.com" required>
+                    <label for="email">Email</label>
+                    <div class="inp">
+                        <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required>
+                    </div>
                 </div>
 
                 <div class="field">
-                    <div class="label-row">
-                        <label for="password">Password</label>
-                        <a href="#" class="forgot-link" onclick="alert('Password reset will be available soon.'); return false;">Forgot password?</a>
-                    </div>
-                    <div class="input-wrap">
-                        <input type="password" id="password" placeholder="Enter your password" required>
-                        <i class="fa-regular fa-eye-slash eye-icon" onclick="togglePassword('password', this)"></i>
+                    <label for="password">Password</label>
+                    <div class="inp">
+                        <input type="password" id="password" class="has-eye" autocomplete="current-password" placeholder="Enter your password" required>
+                        <button type="button" class="eye" onclick="togglePassword('password', this)" aria-label="Show password">Show</button>
                     </div>
                 </div>
 
-                <div class="field button-field">
-                    <button type="submit">Log in</button>
+                <div class="row">
+                    <label class="chk">
+                        <input type="checkbox" id="rememberMe"> Keep me logged in
+                    </label>
+                    <a href="#" onclick="alert('Password reset will be available soon.'); return false;">Forgot password?</a>
                 </div>
+
+                <button class="go" type="submit">Log in</button>
             </form>
-
-            <div class="form-link">
-                <span>Don't have an account? <a href="signup.html">Sign up</a></span>
-            </div>
-
-            <div class="divider"><span>Or</span></div>
-
-            <div id="googleBtnContainer" class="google-btn-wrap"></div>
-        </div>
+        </section>
     </main>
 
     <script>
-        function togglePassword(inputId, icon) {
+        function switchToSignup() {
+            const shell = document.getElementById("authShell");
+            if (shell) shell.className = "shell signup";
+            setTimeout(() => {
+                window.location.href = "signup.html";
+            }, 320);
+        }
+
+        function togglePassword(inputId, btn) {
             const input = document.getElementById(inputId);
             if (!input) return;
-            if (input.type === "password") {
-                input.type = "text";
-                icon.classList.replace("fa-eye-slash", "fa-eye");
-            } else {
-                input.type = "password";
-                icon.classList.replace("fa-eye", "fa-eye-slash");
-            }
+            const show = input.type === "password";
+            input.type = show ? "text" : "password";
+            btn.textContent = show ? "Hide" : "Show";
+            btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
         }
 
         async function handleGoogleResponse(response) {
@@ -97,14 +127,16 @@
         }
 
         window.onload = function () {
-            if (window.google && google.accounts && google.accounts.id) {
+            const btnContainer = document.getElementById("googleBtnContainer");
+            if (window.google && google.accounts && google.accounts.id && btnContainer) {
+                const btnWidth = Math.min(396, Math.max(260, btnContainer.offsetWidth || 380));
                 google.accounts.id.initialize({
                     client_id: "801561354562-d8gdptidpfg4si7k827vgtglcdfoto67.apps.googleusercontent.com",
                     callback: handleGoogleResponse
                 });
                 google.accounts.id.renderButton(
-                    document.getElementById("googleBtnContainer"),
-                    { theme: "outline", size: "large", width: 356 }
+                    btnContainer,
+                    { theme: "outline", size: "large", shape: "pill", width: btnWidth }
                 );
             }
         };
