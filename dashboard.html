@@ -9,6 +9,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        /* Profile photo in the sidebar and top bar */
+        #sidebarAvatar.has-photo, #topbarAvatar.has-photo {
+            background-size: cover !important;
+            background-position: center !important;
+            color: transparent !important;
+        }
+        #topbarAvatar { cursor: pointer; }
+    </style>
 </head>
 <body>
 
@@ -87,7 +96,7 @@
                         <i class="fa-solid fa-bullseye"></i>
                         <span id="targetRoleBadge">Target Role</span>
                     </div>
-                    <div class="avatar-circle topbar-avatar" id="topbarAvatar">U</div>
+                    <div class="avatar-circle topbar-avatar" id="topbarAvatar" role="button" tabindex="0" title="Open profile">U</div>
                 </div>
             </header>
 
@@ -273,5 +282,32 @@
     </div>
 
     <script src="js/dashboard.js"></script>
+    <script>
+    (function () {
+        const top = document.getElementById('topbarAvatar');
+        const avatars = [top, document.getElementById('sidebarAvatar')];
+
+        // Show the photo chosen on the profile page
+        function applyPhoto() {
+            let data = null;
+            try { data = localStorage.getItem('currentProfilePhoto'); } catch (e) {}
+            avatars.forEach(el => {
+                el.classList.toggle('has-photo', !!data);
+                el.style.backgroundImage = data ? 'url("' + data + '")' : '';
+            });
+        }
+        window.addEventListener('storage', applyPhoto);
+        applyPhoto();
+
+        // Clicking the top-right picture opens the Profile page
+        const openProfile = () => document.querySelector('.nav-item[data-target="profile"]').click();
+        top.addEventListener('click', openProfile);
+        top.addEventListener('keydown', e => { if (e.key === 'Enter') openProfile(); });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            try { localStorage.removeItem('currentProfilePhoto'); } catch (e) {}
+        });
+    })();
+    </script>
 </body>
 </html>

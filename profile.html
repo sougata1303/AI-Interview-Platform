@@ -1,140 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile - InterviewAI</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/profile.css?v=2.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile Settings - StudyPlanner</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf4eb;--card:#fff;--field:#fbf2e8;--line:#eadfce;--text:#1f2937;--muted:#6b7280;--green:#3f9576}
+body.dark{--bg:#17201e;--card:#212c29;--field:#2a3733;--line:#3b4a45;--text:#eef2f0;--muted:#a3b1ac}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:14px Inter,sans-serif;padding:24px}
+main{max-width:1100px;margin:auto}
+h3{font-size:15px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.hero{padding:0;overflow:hidden;margin-bottom:16px}
+.banner{height:90px;position:relative;background:linear-gradient(100deg,#3f9576,#f6dc63 65%,#f7b357)}
+.banner button{position:absolute;top:12px;right:12px}
+.who{display:flex;gap:18px;align-items:flex-end;padding:0 20px 16px;flex-wrap:wrap}
+.photo{margin-top:-55px;text-align:center;position:relative}
+#profileAvatar{width:104px;height:104px;margin:0 auto 6px;border-radius:50%;border:4px solid var(--card);background:var(--green) center/cover;color:#fff;font-size:30px;font-weight:800;display:grid;place-items:center}
+#profileAvatar.has-photo{background-image:var(--photo);color:transparent}
+.info{flex:1;min-width:200px} .info h2{font-size:22px} .info p{color:var(--muted);margin-top:4px}
+.ready{background:#e3f3ec;color:#2f7d61;border-radius:20px;padding:6px 12px;font-weight:600;font-size:12px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.side{display:grid;gap:16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wide{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:12px}
+input,select,textarea{width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--field);color:var(--text);font:inherit}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.row select{width:160px;margin:0}
+.row input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--green)}
+button{font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+button.primary,button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px}
+[hidden],.data{display:none!important}
+@media(max-width:800px){.grid,.fields{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
+<main>
 
-    <div class="container">
-        <div class="profile-card">
-            <!-- Warm Gradient Banner Cover -->
-            <div class="profile-banner">
-                <div class="banner-overlay"></div>
-                <span class="banner-badge">
-                    <i class="fa-solid fa-sparkles"></i> Pro Workspace
-                </span>
-            </div>
-
-            <!-- Initials Avatar -->
-            <div class="avatar-ring">
-                <div class="profile-avatar" id="profileAvatar">U</div>
-            </div>
-
-            <!-- View Mode -->
-            <div id="profileView" class="profile-view-section">
-                <div class="identity-block">
-                    <h2 id="userName">User Name</h2>
-                    <p id="userEmail">user@email.com</p>
-                </div>
-
-                <!-- Target Preferences Badges -->
-                <div class="profile-preferences">
-                    <span class="pref-badge target-role" title="Target Job Role">
-                        <i class="fa-solid fa-briefcase"></i>
-                        <span id="userRole">Frontend Developer</span>
-                    </span>
-                    <span class="pref-badge target-company" title="Target Company">
-                        <i class="fa-solid fa-building"></i>
-                        <span id="userCompany">Google</span>
-                    </span>
-                </div>
-
-                <!-- Stats Grid -->
-                <div class="stats">
-                    <div class="stat-box blue-stat">
-                        <div class="stat-icon"><i class="fa-solid fa-microphone-lines"></i></div>
-                        <div class="stat-content">
-                            <h3 id="statInterviews">15</h3>
-                            <p>Interviews</p>
-                        </div>
-                    </div>
-                    <div class="stat-box purple-stat">
-                        <div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-                        <div class="stat-content">
-                            <h3 id="statExamScore">82%</h3>
-                            <p>Exam Score</p>
-                        </div>
-                    </div>
-                    <div class="stat-box green-stat">
-                        <div class="stat-icon"><i class="fa-solid fa-code"></i></div>
-                        <div class="stat-content">
-                            <h3 id="statCodingAttempts">20</h3>
-                            <p>Coding Attempts</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="view-actions">
-                    <button type="button" class="edit-btn" id="editProfileBtn" onclick="toggleEditMode(true)">
-                        <i class="fa-solid fa-user-pen"></i> Edit Profile
-                    </button>
-                </div>
-            </div>
-
-            <!-- Inline Edit Mode -->
-            <div id="profileEdit" class="profile-edit-section hidden">
-                <div class="edit-header">
-                    <h2>Edit Profile Settings</h2>
-                    <p>Update your personal details and target interview preferences.</p>
-                </div>
-
-                <div class="form-group">
-                    <label for="editName"><i class="fa-solid fa-user"></i> Full Name</label>
-                    <input type="text" id="editName" placeholder="Enter full name" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="editEmail"><i class="fa-solid fa-envelope"></i> Email Address</label>
-                    <input type="email" id="editEmail" placeholder="Enter email address" required>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="editRole"><i class="fa-solid fa-briefcase"></i> Target Role</label>
-                        <select id="editRole">
-                            <option value="Frontend Developer">Frontend Developer</option>
-                            <option value="Backend Developer">Backend Developer</option>
-                            <option value="Full Stack Developer">Full Stack Developer</option>
-                            <option value="Software Engineer">Software Engineer</option>
-                            <option value="Data Analyst">Data Analyst</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="editCompany"><i class="fa-solid fa-building"></i> Target Company</label>
-                        <select id="editCompany">
-                            <option value="TCS">TCS</option>
-                            <option value="Infosys">Infosys</option>
-                            <option value="Wipro">Wipro</option>
-                            <option value="Accenture">Accenture</option>
-                            <option value="Cognizant">Cognizant</option>
-                            <option value="Google">Google</option>
-                            <option value="Amazon">Amazon</option>
-                            <option value="Microsoft">Microsoft</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="edit-actions">
-                    <button type="button" class="cancel-btn" id="cancelEditBtn" onclick="toggleEditMode(false)">
-                        <i class="fa-solid fa-xmark"></i> Cancel
-                    </button>
-                    <button type="button" class="save-btn" id="saveProfileBtn" onclick="saveProfileChanges()">
-                        <i class="fa-solid fa-floppy-disk"></i> Save Changes
-                    </button>
-                </div>
-            </div>
-        </div>
+  <section class="card hero">
+    <div class="banner"><button type="button" id="photoRemove" hidden>Remove</button></div>
+    <div class="who">
+      <div class="photo">
+        <div id="profileAvatar">U</div>
+        <button type="button" id="photoBtn">📷 Change Photo</button>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+      </div>
+      <div class="info"><h2 id="userName">User Name</h2><p id="summary"></p></div>
+      <span class="ready" id="ready"></span>
     </div>
+  </section>
 
-    <script src="js/profile.js?v=2.0"></script>
+  <div class="grid">
+    <section class="card" id="profileEdit">
+      <h3>Personal &amp; Career Information</h3>
+      <div class="fields">
+        <label>Full Name<input id="editName"></label>
+        <label>Email Address<input type="email" id="editEmail"></label>
+        <label>Target Role<select id="editRole">
+          <option>Frontend Developer</option><option>Backend Developer</option><option>Full Stack Developer</option><option>Software Engineer</option><option>Data Analyst</option>
+        </select></label>
+        <label>Target Company<select id="editCompany">
+          <option>TCS</option><option>Infosys</option><option>Wipro</option><option>Accenture</option><option>Cognizant</option><option>Google</option><option>Amazon</option><option>Microsoft</option>
+        </select></label>
+        <label>College &amp; Branch<input id="college" data-extra placeholder="e.g. B.Tech CSE"></label>
+        <label>Exam Track<input id="track" data-extra placeholder="e.g. Campus Placements"></label>
+        <label class="wide">Core CS Skills &amp; Bio<textarea id="skills" data-extra rows="3" placeholder="Python, DSA, DBMS"></textarea></label>
+      </div>
+    </section>
 
+    <div class="side">
+      <section class="card">
+        <h3>Prep Preferences</h3>
+        <div class="row">Daily Study Goal<select id="goal" data-extra><option>2 Hours / Day</option><option>4 Hours / Day</option><option>6 Hours / Day</option></select></div>
+        <div class="row">Interview Mode<select id="mode" data-extra><option>Technical + HR</option><option>Technical</option><option>HR</option></select></div>
+        <div class="row">Theme<span><button type="button" data-theme="light">Warm Cream</button> <button type="button" data-theme="dark">Dark</button></span></div>
+      </section>
+      <section class="card">
+        <h3>Security Status</h3>
+        <label class="row">Reset Password via OTP<input type="checkbox" id="otp" data-extra></label>
+      </section>
+      <section class="card">
+        <h3>Connected Accounts</h3>
+        <div class="row">Google <button type="button" disabled>Not connected</button></div>
+        <div class="row">GitHub <button type="button" disabled>Not connected</button></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="actions">
+    <span id="saved" role="status"></span>
+    <button type="button" id="cancelEditBtn">Cancel</button>
+    <button type="button" class="primary" id="saveProfileBtn" onclick="saveProfileChanges()">Save Changes</button>
+  </div>
+
+  <!-- Hidden elements that profile.js reads and writes -->
+  <div class="data">
+    <div id="profileView"></div>
+    <span id="userEmail">user@email.com</span><span id="userRole">Frontend Developer</span><span id="userCompany">Google</span>
+    <span id="statInterviews">0</span><span id="statExamScore">0%</span><span id="statCodingAttempts">0</span>
+  </div>
+</main>
+
+<script src="js/profile.js?v=2.0"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const extras = document.querySelectorAll('[data-extra]');
+  const email = () => $('userEmail').textContent.trim();
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const set = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+  let photo = null;
+
+  function theme(name) {
+    document.body.classList.toggle('dark', name === 'dark');
+    document.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('on', b.dataset.theme === name));
+  }
+
+  function showPhoto(data) {
+    photo = data;
+    $('profileAvatar').classList.toggle('has-photo', !!data);
+    if (data) $('profileAvatar').style.setProperty('--photo', 'url("' + data + '")');
+    $('photoRemove').hidden = !data;
+    set('currentProfilePhoto', data);
+  }
+
+  function summary() {
+    $('summary').textContent = ['@' + email().split('@')[0], $('college').value,
+      'Target: ' + $('userRole').textContent + ' @ ' + $('userCompany').textContent].filter(Boolean).join(' • ');
+    const list = [$('editName').value, $('editEmail').value, $('college').value, $('track').value, $('skills').value, photo];
+    $('ready').textContent = Math.round(list.filter(Boolean).length / list.length * 100) + '% Profile Ready';
+  }
+
+  function load() {
+    $('editName').value = $('userName').textContent.trim();
+    $('editEmail').value = email();
+    $('editRole').value = $('userRole').textContent.trim();
+    $('editCompany').value = $('userCompany').textContent.trim();
+    let saved = {};
+    try { saved = JSON.parse(get('profileExtras:' + email())) || {}; } catch (e) {}
+    extras.forEach(el => {
+      if (el.type === 'checkbox') el.checked = !!saved[el.id];
+      else el.value = saved[el.id] || (el.tagName === 'SELECT' ? el.options[0].value : '');
+    });
+    theme(get('profileTheme') || 'light');
+    showPhoto(get('profilePhoto:' + email()));
+    summary();
+  }
+
+  $('photoBtn').onclick = () => $('photoInput').click();
+  $('photoInput').onchange = () => {
+    const file = $('photoInput').files[0];
+    $('photoInput').value = '';
+    if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      const side = Math.min(img.width, img.height);
+      const c = document.createElement('canvas');
+      c.width = c.height = 300;
+      c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 300, 300);
+      URL.revokeObjectURL(img.src);
+      showPhoto(c.toDataURL('image/jpeg', 0.85));
+      set('profilePhoto:' + email(), photo);
+      summary();
+    };
+    img.onerror = () => alert('Please choose a JPG or PNG image.');
+    img.src = URL.createObjectURL(file);
+  };
+  $('photoRemove').onclick = () => { set('profilePhoto:' + email(), null); showPhoto(null); summary(); };
+
+  document.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { theme(b.dataset.theme); set('profileTheme', b.dataset.theme); });
+
+  $('saveProfileBtn').addEventListener('click', () => {
+    const who = $('editEmail').value.trim() || email();
+    const data = {};
+    extras.forEach(el => data[el.id] = el.type === 'checkbox' ? el.checked : el.value);
+    set('profileExtras:' + who, JSON.stringify(data));
+    if (photo) set('profilePhoto:' + who, photo);
+    $('saved').textContent = 'Saved';
+    setTimeout(() => $('saved').textContent = '', 2000);
+    summary();
+  });
+  $('cancelEditBtn').onclick = load;
+
+  const watch = new MutationObserver(load);
+  ['userName', 'userEmail', 'userRole', 'userCompany'].forEach(id =>
+    watch.observe($(id), { childList: true, characterData: true, subtree: true }));
+  load();
+})();
+</script>
 </body>
 </html>

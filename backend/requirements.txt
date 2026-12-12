@@ -4,3 +4,9 @@ flask-jwt-extended
 pymongo[srv]
 python-dotenv
 werkzeug
+pymongo
+PyJWT
+google-auth
+requests
+google-genai
+pymupdf
